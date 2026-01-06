@@ -89,6 +89,12 @@ export default {
         display: ["var(--font-display)"],
         body: ["var(--font-body)"],
       },
+      lineHeight: {
+        relaxed: "1.75",
+      },
+      fontWeight: {
+        soft: "450",
+      },
       keyframes: {
         "accordion-down": {
           from: { height: "0" },
