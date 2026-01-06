@@ -112,7 +112,8 @@ export default function LogPage() {
                             <Textarea 
                               placeholder="Add a note (e.g. fussy, slept after)..." 
                               className="resize-none rounded-2xl bg-muted/30 border-transparent focus:bg-white transition-all"
-                              {...field} 
+                              {...field}
+                              value={field.value ?? ""}
                             />
                           </FormControl>
                           <FormMessage />

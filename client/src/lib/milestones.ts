@@ -133,5 +133,114 @@ export const milestones: Milestone[] = [
         "Overstimulation is real; watch for looking away."
       ]
     }
+  },
+  // Added 12-24 Months Milestones
+  {
+    id: "feed-3",
+    category: "Feeding",
+    title: "Transition to Family Foods",
+    ageRange: "12-15 months",
+    description: "Your toddler can now eat most of what the family eats, chopped into safe, bite-sized pieces.",
+    transitionGuide: {
+      steps: [
+        "Include them in family meal times.",
+        "Offer a wide variety of textures and flavors.",
+        "Encourage self-feeding with a spoon and fork."
+      ],
+      tips: [
+        "Avoid small, hard foods that are choking hazards.",
+        "It's normal for appetite to fluctuate at this age."
+      ]
+    }
+  },
+  {
+    id: "motor-3",
+    category: "Motor",
+    title: "First Steps & Walking",
+    ageRange: "11-15 months",
+    description: "Taking those first independent steps is a huge milestone! It marks the transition from baby to toddler.",
+    transitionGuide: {
+      steps: [
+        "Create a safe, clear space for them to practice.",
+        "Let them go barefoot indoors to help with balance.",
+        "Offer your hands for support but let them lead."
+      ],
+      tips: [
+        "Every child walks on their own timeline; some wait until 18 months.",
+        "Time for some sturdy first shoes for outdoor adventures!"
+      ]
+    }
+  },
+  {
+    id: "comm-2",
+    category: "Communication",
+    title: "First Words",
+    ageRange: "12-18 months",
+    description: "Your child is starting to use specific sounds to mean specific things. 'Mama' and 'Dada' usually lead the way!",
+    transitionGuide: {
+      steps: [
+        "Repeat words clearly and often.",
+        "Read books together every day.",
+        "Point to objects and name them."
+      ],
+      tips: [
+        "They understand much more than they can say yet.",
+        "Animal sounds count as words too!"
+      ]
+    }
+  },
+  {
+    id: "sleep-3",
+    category: "Sleep",
+    title: "One Nap Transition",
+    ageRange: "14-18 months",
+    description: "Most toddlers move from two naps to one longer midday nap during this period.",
+    transitionGuide: {
+      steps: [
+        "Slowly push the morning nap later by 15-30 mins every few days.",
+        "Offer an early lunch before the new nap time.",
+        "Temporary early bedtime helps prevent overtiredness."
+      ],
+      tips: [
+        "The transition can take a few weeks to settle.",
+        "Consistency with the new routine is key."
+      ]
+    }
+  },
+  {
+    id: "motor-4",
+    category: "Motor",
+    title: "Running & Climbing",
+    ageRange: "18-24 months",
+    description: "Your toddler is becoming much more coordinated and energetic, eager to explore their physical limits.",
+    transitionGuide: {
+      steps: [
+        "Provide safe opportunities for climbing (low steps, soft play).",
+        "Play active games like 'chase' or 'kick the ball'.",
+        "Encourage walking longer distances when out."
+      ],
+      tips: [
+        "Baby-proofing needs a second look as they reach higher!",
+        "Active play is great for burning off toddler energy."
+      ]
+    }
+  },
+  {
+    id: "comm-3",
+    category: "Communication",
+    title: "Two-Word Phrases",
+    ageRange: "20-24 months",
+    description: "Starting to link words like 'more milk' or 'bye-bye doggy' shows significant language growth.",
+    transitionGuide: {
+      steps: [
+        "Expand on their one-word labels (they say 'ball', you say 'big red ball').",
+        "Ask simple 'yes/no' or 'this/that' questions.",
+        "Continue daily reading and singing."
+      ],
+      tips: [
+        "They are like little sponges now, repeating everything they hear!",
+        "Don't worry about perfect pronunciation yet."
+      ]
+    }
   }
 ];

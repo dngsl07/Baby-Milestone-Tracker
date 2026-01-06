@@ -41,7 +41,12 @@ export class MemStorage implements IStorage {
 
   async createLog(insertLog: InsertLog): Promise<Log> {
     const id = this.logIdCounter++;
-    const log: Log = { ...insertLog, id };
+    const log: Log = { 
+      ...insertLog, 
+      id,
+      note: insertLog.note ?? null,
+      type: insertLog.type ?? "milk"
+    };
     this.logs.set(id, log);
     return log;
   }
