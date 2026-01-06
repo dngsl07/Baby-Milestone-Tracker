@@ -37,7 +37,7 @@ export default function Home() {
   }) || milestones[0];
 
   return (
-    <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20">
+    <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20 w-full overflow-x-hidden">
       <header className="px-6 pt-12 pb-6 bg-gradient-to-b from-secondary/30 to-background">
         <div className="flex items-center justify-between mb-2">
           <h1 className="text-3xl font-display font-bold text-foreground">

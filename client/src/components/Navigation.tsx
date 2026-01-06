@@ -13,7 +13,7 @@ export function Navigation() {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-border/50 z-50 pb-safe md:pb-0 md:sticky md:top-0 md:h-screen md:w-20 md:flex-col md:border-t-0 md:border-r md:justify-center md:space-y-8">
+    <nav className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-border/50 z-50 pb-safe md:fixed md:top-0 md:left-0 md:h-screen md:w-20 md:flex-col md:border-t-0 md:border-r md:justify-center md:space-y-8">
       <div className="flex justify-around items-center h-16 md:flex-col md:h-auto md:space-y-8 md:w-full">
         {navItems.map((item) => {
           const isActive = location === item.href;
