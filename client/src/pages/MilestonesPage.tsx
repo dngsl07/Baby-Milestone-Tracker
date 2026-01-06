@@ -32,7 +32,7 @@ export default function MilestonesPage() {
   });
 
   return (
-    <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20">
+    <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20 w-full overflow-x-hidden">
       <header className="px-6 py-8 sticky top-0 bg-background/80 backdrop-blur-lg z-10">
         <h1 className="text-3xl font-display font-bold text-foreground mb-6">Milestones</h1>
         

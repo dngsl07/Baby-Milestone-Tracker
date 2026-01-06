@@ -21,7 +21,7 @@ export default function ProfilePage() {
   const daysOld = differenceInDays(new Date(), parseISO(profile.birthDate));
 
   return (
-    <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20">
+    <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20 w-full overflow-x-hidden">
       <div className="bg-secondary/30 pt-12 pb-20 px-6 rounded-b-[3rem]">
         <div className="flex flex-col items-center">
           <div className="h-24 w-24 bg-white rounded-full shadow-lg flex items-center justify-center text-4xl font-display font-bold text-primary mb-4 border-4 border-white">

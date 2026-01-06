@@ -43,7 +43,7 @@ export default function LogPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20">
+    <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20 w-full overflow-x-hidden">
       <header className="px-6 py-8">
         <h1 className="text-3xl font-display font-bold text-foreground">Feeding Log</h1>
         <p className="text-muted-foreground mt-1">Track {profile?.name}'s intake</p>
