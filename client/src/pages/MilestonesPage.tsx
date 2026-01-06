@@ -1,0 +1,76 @@
+import { useStore } from "@/hooks/use-store";
+import { Navigation } from "@/components/Navigation";
+import { milestones } from "@/lib/milestones";
+import { MilestoneCard } from "@/components/MilestoneCard";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+import { differenceInMonths, parseISO } from "date-fns";
+
+const CATEGORIES = ["All", "Feeding", "Sleep", "Motor", "Communication"];
+
+export default function MilestonesPage() {
+  const { profile } = useStore();
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const ageMonths = profile ? differenceInMonths(new Date(), parseISO(profile.birthDate)) : 0;
+
+  const filteredMilestones = milestones.filter(m => 
+    activeCategory === "All" ? true : m.category === activeCategory
+  );
+
+  // Simple relevance logic: "Relevant" if the starting age is close to current age
+  const isRelevant = (ageRange: string) => {
+    const startAge = parseInt(ageRange.split("-")[0]);
+    return Math.abs(startAge - ageMonths) <= 2; 
+  };
+
+  // Sort: Relevant first
+  const sortedMilestones = [...filteredMilestones].sort((a, b) => {
+    const aRel = isRelevant(a.ageRange) ? 1 : 0;
+    const bRel = isRelevant(b.ageRange) ? 1 : 0;
+    return bRel - aRel; // Descending
+  });
+
+  return (
+    <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20">
+      <header className="px-6 py-8 sticky top-0 bg-background/80 backdrop-blur-lg z-10">
+        <h1 className="text-3xl font-display font-bold text-foreground mb-6">Milestones</h1>
+        
+        <div className="flex space-x-2 overflow-x-auto pb-2 scrollbar-hide">
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActiveCategory(cat)}
+              className={cn(
+                "px-5 py-2.5 rounded-full text-sm font-medium transition-all whitespace-nowrap",
+                activeCategory === cat
+                  ? "bg-primary text-primary-foreground shadow-md shadow-primary/25"
+                  : "bg-white text-muted-foreground border border-border/50 hover:bg-secondary/20"
+              )}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <main className="px-6 space-y-6">
+        <div className="space-y-4">
+          {sortedMilestones.map((milestone) => (
+            <MilestoneCard 
+              key={milestone.id} 
+              milestone={milestone} 
+              isRelevant={isRelevant(milestone.ageRange)} 
+            />
+          ))}
+        </div>
+
+        <div className="p-8 text-center text-muted-foreground/60 text-sm">
+          <p>That's all for this category!</p>
+        </div>
+      </main>
+
+      <Navigation />
+    </div>
+  );
+}

@@ -1,29 +1,52 @@
-import { Switch, Route } from "wouter";
-import { queryClient } from "./lib/queryClient";
-import { QueryClientProvider } from "@tanstack/react-query";
+import { Switch, Route, useLocation } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { useStore } from "@/hooks/use-store";
+import { useEffect } from "react";
+
+// Pages
+import Home from "@/pages/Home";
+import Onboarding from "@/pages/Onboarding";
+import LogPage from "@/pages/LogPage";
+import MilestonesPage from "@/pages/MilestonesPage";
+import ProfilePage from "@/pages/ProfilePage";
 import NotFound from "@/pages/not-found";
 
-function Router() {
-  return (
-    <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
-      <Route component={NotFound} />
-    </Switch>
-  );
+function PrivateRoute({ component: Component, ...rest }: any) {
+  const { profile, loading } = useStore();
+  const [, setLocation] = useLocation();
+
+  useEffect(() => {
+    if (!loading && !profile) {
+      setLocation("/onboarding");
+    }
+  }, [profile, loading, setLocation]);
+
+  if (loading) return null; // Or a loading spinner
+
+  return profile ? <Component {...rest} /> : null;
 }
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <>
+      <Switch>
+        <Route path="/onboarding" component={Onboarding} />
+        <Route path="/">
+          <PrivateRoute component={Home} />
+        </Route>
+        <Route path="/log">
+          <PrivateRoute component={LogPage} />
+        </Route>
+        <Route path="/milestones">
+          <PrivateRoute component={MilestonesPage} />
+        </Route>
+        <Route path="/profile">
+          <PrivateRoute component={ProfilePage} />
+        </Route>
+        <Route component={NotFound} />
+      </Switch>
+      <Toaster />
+    </>
   );
 }
 

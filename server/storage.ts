@@ -1,37 +1,53 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { type Profile, type InsertProfile, type Log, type InsertLog } from "@shared/schema";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  getProfile(): Promise<Profile | undefined>;
+  updateProfile(profile: InsertProfile): Promise<Profile>;
+  
+  getLogs(): Promise<Log[]>;
+  createLog(log: InsertLog): Promise<Log>;
+  deleteLog(id: number): Promise<void>;
 }
 
 export class MemStorage implements IStorage {
-  private users: Map<string, User>;
+  private profile: Profile | undefined;
+  private logs: Map<number, Log>;
+  private logIdCounter: number;
 
   constructor() {
-    this.users = new Map();
+    this.logs = new Map();
+    this.logIdCounter = 1;
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async getProfile(): Promise<Profile | undefined> {
+    return this.profile;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
+  async updateProfile(insertProfile: InsertProfile): Promise<Profile> {
+    const newProfile: Profile = {
+      ...insertProfile,
+      id: 1, // Single profile for local app
+      createdAt: this.profile?.createdAt || new Date(),
+    };
+    this.profile = newProfile;
+    return newProfile;
+  }
+
+  async getLogs(): Promise<Log[]> {
+    return Array.from(this.logs.values()).sort((a, b) => 
+      new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
     );
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async createLog(insertLog: InsertLog): Promise<Log> {
+    const id = this.logIdCounter++;
+    const log: Log = { ...insertLog, id };
+    this.logs.set(id, log);
+    return log;
+  }
+
+  async deleteLog(id: number): Promise<void> {
+    this.logs.delete(id);
   }
 }
 
