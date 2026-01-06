@@ -8,11 +8,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { CalendarIcon, Baby } from "lucide-react";
+import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
+import otterMascot from "@assets/generated_images/cute_baby_otter_mascot.png";
 
 export default function Onboarding() {
   const { saveProfile } = useStore();
@@ -41,9 +42,14 @@ export default function Onboarding() {
         className="w-full max-w-md"
       >
         <div className="text-center mb-10">
-          <div className="h-20 w-20 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-6">
-            <Baby className="h-10 w-10" />
-          </div>
+          <motion.img 
+            src={otterMascot} 
+            alt="Otter mascot" 
+            className="h-24 w-24 mx-auto mb-6"
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+          />
           <h1 className="text-3xl font-display font-bold text-foreground mb-2">Welcome!</h1>
           <p className="text-muted-foreground text-balance">
             Let's get to know your little one so we can personalize your journey.

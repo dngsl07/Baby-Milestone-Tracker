@@ -7,6 +7,7 @@ import { Navigation } from "@/components/Navigation";
 import { milestones } from "@/lib/milestones";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import otterMascot from "@assets/generated_images/cute_baby_otter_mascot.png";
 
 export default function Home() {
   const { profile, logs, loading } = useStore();
@@ -146,27 +147,41 @@ export default function Home() {
 
       <header className="px-6 pt-12 pb-6 bg-gradient-to-b from-secondary/30 to-transparent relative z-10">
         <div className="flex items-center justify-between gap-2 mb-2">
-          <h1 className="text-3xl font-display font-bold text-foreground">
-            Hi, {profile.name}
-          </h1>
+          <div className="flex items-center gap-3">
+            <motion.img 
+              src={otterMascot} 
+              alt="Otter mascot" 
+              className="h-14 w-14 object-contain"
+              initial={{ rotate: -10 }}
+              animate={{ rotate: [0, -10, 0] }}
+              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <div>
+              <h1 className="text-3xl font-display font-bold text-foreground">
+                Hi, {profile.name}
+              </h1>
+              <p className="text-muted-foreground font-medium flex items-center gap-2">
+                <Calendar className="h-4 w-4" />
+                {ageWeeks < 4 ? `${ageWeeks} weeks old` : `${ageMonths} months old`}
+              </p>
+            </div>
+          </div>
           <Link href="/profile">
             <div className="h-10 w-10 bg-white rounded-full shadow-sm border flex items-center justify-center text-lg font-bold text-primary cursor-pointer hover:scale-105 transition-transform" data-testid="link-profile">
               {profile.name[0]}
             </div>
           </Link>
         </div>
-        <p className="text-muted-foreground font-medium flex items-center gap-2">
-          <Calendar className="h-4 w-4" />
-          {ageWeeks < 4 ? `${ageWeeks} weeks old` : `${ageMonths} months old`}
-        </p>
       </header>
 
       <main className="px-6 space-y-8 relative z-10">
         <div className="bg-emerald-50/50 dark:bg-emerald-950/30 p-6 rounded-3xl border border-emerald-100 dark:border-emerald-900/50">
           <div className="flex gap-4">
-            <div className="h-10 w-10 bg-white dark:bg-emerald-950 rounded-full flex items-center justify-center flex-shrink-0 text-emerald-500 shadow-sm">
-              <Activity className="h-5 w-5" />
-            </div>
+            <img 
+              src={otterMascot} 
+              alt="Otter mascot" 
+              className="h-12 w-12 object-contain flex-shrink-0"
+            />
             <div>
               <h4 className="font-bold text-emerald-900 dark:text-emerald-100 text-sm mb-1">Parent Note</h4>
               <p className="text-sm text-emerald-800/80 dark:text-emerald-200/80 leading-relaxed">
