@@ -1,11 +1,12 @@
 import { useStore } from "@/hooks/use-store";
 import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowRight, Milk, Moon, Activity, Calendar } from "lucide-react";
+import { ArrowRight, Milk, Moon, Activity, Calendar, Smile } from "lucide-react";
 import { differenceInMonths, differenceInWeeks, parseISO, isSameDay } from "date-fns";
 import { Navigation } from "@/components/Navigation";
 import { milestones } from "@/lib/milestones";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export default function Home() {
   const { profile, logs, loading } = useStore();
@@ -27,14 +28,20 @@ export default function Home() {
   // Today's stats
   const todayLogs = logs.filter(log => isSameDay(parseISO(log.timestamp), new Date()));
   const totalMilk = todayLogs.reduce((sum, log) => sum + log.amountMl, 0);
-  const lastFeed = todayLogs[0]; // Assuming logs are sorted new -> old
 
-  // Find next milestone
-  const nextMilestone = milestones.find(m => {
-    // Simple logic: parse "4-6 months" -> check against current age
-    const rangeStart = parseInt(m.ageRange.split("-")[0]);
-    return rangeStart >= ageMonths;
-  }) || milestones[0];
+  // Find snapshots for different categories
+  const getNextByCategory = (category: string) => {
+    return milestones
+      .filter(m => m.category === category)
+      .find(m => {
+        const rangeStart = parseInt(m.ageRange.split("-")[0]);
+        return rangeStart >= ageMonths;
+      }) || milestones.find(m => m.category === category);
+  };
+
+  const sleepMilestone = getNextByCategory("Sleep");
+  const motorMilestone = getNextByCategory("Motor");
+  const commMilestone = getNextByCategory("Communication");
 
   return (
     <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20 w-full overflow-x-hidden">
@@ -59,39 +66,24 @@ export default function Home() {
         {/* Daily Snapshot */}
         <section>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-bold text-foreground">Today's Snapshot</h2>
+            <h2 className="text-lg font-bold text-foreground">Milk Intake</h2>
             <Link href="/log">
               <span className="text-sm font-medium text-primary cursor-pointer hover:underline">View Log</span>
             </Link>
           </div>
           
-          <div className="grid grid-cols-2 gap-4">
-            <motion.div 
-              whileHover={{ y: -2 }}
-              className="bg-white p-5 rounded-3xl shadow-sm border border-border/50 flex flex-col justify-between h-32"
-            >
-              <div className="h-10 w-10 bg-blue-50 text-blue-500 rounded-2xl flex items-center justify-center mb-2">
-                <Milk className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-foreground">{totalMilk}<span className="text-sm font-medium text-muted-foreground ml-1">ml</span></p>
-                <p className="text-xs text-muted-foreground">Total Intake</p>
-              </div>
-            </motion.div>
-
-            <motion.div 
-              whileHover={{ y: -2 }}
-              className="bg-white p-5 rounded-3xl shadow-sm border border-border/50 flex flex-col justify-between h-32"
-            >
-              <div className="h-10 w-10 bg-purple-50 text-purple-500 rounded-2xl flex items-center justify-center mb-2">
-                <Moon className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-foreground">{todayLogs.length}</p>
-                <p className="text-xs text-muted-foreground">Feeds Recorded</p>
-              </div>
-            </motion.div>
-          </div>
+          <motion.div 
+            whileHover={{ y: -2 }}
+            className="bg-white p-6 rounded-3xl shadow-sm border border-border/50 flex items-center gap-6"
+          >
+            <div className="h-14 w-14 bg-blue-50 text-blue-500 rounded-2xl flex items-center justify-center">
+              <Milk className="h-7 w-7" />
+            </div>
+            <div>
+              <p className="text-3xl font-bold text-foreground">{totalMilk}<span className="text-base font-medium text-muted-foreground ml-1">ml</span></p>
+              <p className="text-sm text-muted-foreground">Logged today</p>
+            </div>
+          </motion.div>
 
           <Link href="/log">
             <Button className="w-full mt-4 h-14 rounded-2xl text-lg shadow-lg shadow-primary/20 hover:shadow-xl hover:translate-y-[-2px] transition-all bg-primary hover:bg-primary/90">
@@ -100,38 +92,40 @@ export default function Home() {
           </Link>
         </section>
 
-        {/* Milestone Teaser */}
-        <section>
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-bold text-foreground">Coming Up</h2>
+        {/* Milestone Snapshots */}
+        <section className="space-y-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-bold text-foreground">Development Snapshots</h2>
             <Link href="/milestones">
               <span className="text-sm font-medium text-primary cursor-pointer hover:underline">See All</span>
             </Link>
           </div>
-          
-          <Link href="/milestones">
-            <div className="bg-gradient-to-r from-secondary/50 to-accent/30 p-6 rounded-3xl border border-white/50 cursor-pointer hover:shadow-md transition-all group">
-              <div className="flex justify-between items-start mb-4">
-                <span className="bg-white/80 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-foreground/70 uppercase tracking-wide">
-                  {nextMilestone.category}
-                </span>
-                <span className="text-xs font-medium text-muted-foreground bg-white/50 px-2 py-1 rounded-lg">
-                  {nextMilestone.ageRange}
-                </span>
-              </div>
-              
-              <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                {nextMilestone.title}
-              </h3>
-              <p className="text-sm text-muted-foreground line-clamp-2 mb-4">
-                {nextMilestone.description}
-              </p>
-              
-              <div className="flex items-center text-primary font-bold text-sm">
-                View Transition Guide <ArrowRight className="h-4 w-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </div>
-          </Link>
+
+          <div className="grid gap-4">
+            {[
+              { m: sleepMilestone, icon: Moon, color: "bg-purple-50 text-purple-500", label: "Sleep" },
+              { m: motorMilestone, icon: Activity, color: "bg-emerald-50 text-emerald-500", label: "Motor" },
+              { m: commMilestone, icon: Smile, color: "bg-pink-50 text-pink-500", label: "Communication" }
+            ].map(({ m, icon: Icon, color, label }) => m && (
+              <Link key={m.id} href="/milestones">
+                <div className="bg-white p-5 rounded-3xl border border-border/50 cursor-pointer hover:shadow-md transition-all flex items-center gap-4 group">
+                  <div className={cn("h-12 w-12 rounded-2xl flex items-center justify-center flex-shrink-0", color)}>
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{label}</span>
+                      <span className="text-[10px] font-medium text-muted-foreground/60">{m.ageRange}</span>
+                    </div>
+                    <h3 className="font-bold text-foreground group-hover:text-primary transition-colors truncate">
+                      {m.title}
+                    </h3>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+            ))}
+          </div>
         </section>
 
         {/* Reassurance */}
