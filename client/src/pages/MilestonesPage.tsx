@@ -5,7 +5,7 @@ import { MilestoneCard } from "@/components/MilestoneCard";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { differenceInMonths, parseISO } from "date-fns";
-import otterMascot from "@assets/generated_images/cute_baby_otter_mascot.png";
+import { OtterMascot } from "@/components/OtterMascot";
 
 const CATEGORIES = ["All", "Feeding", "Sleep", "Motor", "Communication"];
 
@@ -42,7 +42,7 @@ export default function MilestonesPage() {
     <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20 w-full overflow-x-hidden">
       <header className="px-6 py-8 sticky top-0 bg-background/80 backdrop-blur-lg z-10">
         <div className="flex items-center gap-3 mb-6">
-          <img src={otterMascot} alt="Otter mascot" className="h-10 w-10 object-contain" />
+          <OtterMascot size="md" animation="wiggle" />
           <h1 className="text-3xl font-display font-bold text-foreground">Milestones</h1>
         </div>
         

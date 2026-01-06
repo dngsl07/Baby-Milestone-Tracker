@@ -14,7 +14,7 @@ import {
   boysHeightForAge, girlsHeightForAge,
   getWeightPercentile, getHeightPercentile 
 } from "@/lib/who-growth-data";
-import otterMascot from "@assets/generated_images/cute_baby_otter_mascot.png";
+import { OtterMascot } from "@/components/OtterMascot";
 
 export default function ProfilePage() {
   const { profile, growthMeasurements, addGrowthMeasurement, clearData } = useStore();
@@ -105,11 +105,9 @@ export default function ProfilePage() {
             <div className="h-24 w-24 bg-white dark:bg-card rounded-full shadow-lg flex items-center justify-center text-4xl font-display font-bold text-primary mb-4 border-4 border-white dark:border-card">
               {profile.name[0]}
             </div>
-            <img 
-              src={otterMascot} 
-              alt="Otter mascot" 
-              className="absolute -bottom-1 -right-3 h-10 w-10 object-contain"
-            />
+            <div className="absolute -bottom-1 -right-3">
+              <OtterMascot size="md" animation="float" />
+            </div>
           </div>
           <h1 className="text-3xl font-display font-bold text-foreground">{profile.name}</h1>
           <p className="text-muted-foreground font-medium mt-1">{daysOld} days of joy</p>

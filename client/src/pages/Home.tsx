@@ -7,7 +7,7 @@ import { Navigation } from "@/components/Navigation";
 import { milestones } from "@/lib/milestones";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import otterMascot from "@assets/generated_images/cute_baby_otter_mascot.png";
+import { OtterMascot } from "@/components/OtterMascot";
 
 export default function Home() {
   const { profile, logs, loading } = useStore();
@@ -148,14 +148,7 @@ export default function Home() {
       <header className="px-6 pt-12 pb-6 bg-gradient-to-b from-secondary/30 to-transparent relative z-10">
         <div className="flex items-center justify-between gap-2 mb-2">
           <div className="flex items-center gap-3">
-            <motion.img 
-              src={otterMascot} 
-              alt="Otter mascot" 
-              className="h-14 w-14 object-contain"
-              initial={{ rotate: -10 }}
-              animate={{ rotate: [0, -10, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            />
+            <OtterMascot size="lg" animation="wave" />
             <div>
               <h1 className="text-3xl font-display font-bold text-foreground">
                 Hi, {profile.name}
@@ -177,11 +170,7 @@ export default function Home() {
       <main className="px-6 space-y-8 relative z-10">
         <div className="bg-emerald-50/50 dark:bg-emerald-950/30 p-6 rounded-3xl border border-emerald-100 dark:border-emerald-900/50">
           <div className="flex gap-4">
-            <img 
-              src={otterMascot} 
-              alt="Otter mascot" 
-              className="h-12 w-12 object-contain flex-shrink-0"
-            />
+            <OtterMascot size="md" animation="peek" className="flex-shrink-0" />
             <div>
               <h4 className="font-bold text-emerald-900 dark:text-emerald-100 text-sm mb-1">Parent Note</h4>
               <p className="text-sm text-emerald-800/80 dark:text-emerald-200/80 leading-relaxed">
