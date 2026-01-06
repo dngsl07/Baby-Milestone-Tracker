@@ -1,12 +1,18 @@
 import { Milestone } from "@shared/schema";
+import { Utensils, Moon, Footprints, MessageSquare, Smile, Baby, CupSoda, Zap, Target } from "lucide-react";
 
-export const milestones: Milestone[] = [
+export interface MilestoneWithIcon extends Milestone {
+  icon?: any;
+}
+
+export const milestones: MilestoneWithIcon[] = [
   // Feeding
   {
     id: "feed-1",
     category: "Feeding",
     title: "Starting Solids",
     ageRange: "4-6 months",
+    icon: Utensils,
     description: "Your baby might be showing signs of readiness for solid foods, like sitting up with support and losing the tongue-thrust reflex.",
     transitionGuide: {
       steps: [
@@ -25,6 +31,7 @@ export const milestones: Milestone[] = [
     category: "Feeding",
     title: "Transition to Sippy Cup",
     ageRange: "6-9 months",
+    icon: CupSoda,
     description: "Introducing a cup now helps with oral motor skills and prepares them for weaning from the bottle later.",
     transitionGuide: {
       steps: [
@@ -45,6 +52,7 @@ export const milestones: Milestone[] = [
     category: "Sleep",
     title: "Regression & Awareness",
     ageRange: "3-4 months",
+    icon: Moon,
     description: "Sleep cycles are maturing, which might mean more frequent wakings. It's temporary and a sign of brain development.",
     transitionGuide: {
       steps: [
@@ -63,6 +71,7 @@ export const milestones: Milestone[] = [
     category: "Sleep",
     title: "Dropping the Third Nap",
     ageRange: "7-9 months",
+    icon: Zap,
     description: "Your baby might start resisting the late afternoon nap or staying awake longer between sleeps.",
     transitionGuide: {
       steps: [
@@ -83,6 +92,7 @@ export const milestones: Milestone[] = [
     category: "Motor",
     title: "Rolling Over",
     ageRange: "4-6 months",
+    icon: Baby,
     description: "Babies typically learn to roll from tummy to back first, then back to tummy. It opens up a whole new world for them!",
     transitionGuide: {
       steps: [
@@ -101,6 +111,7 @@ export const milestones: Milestone[] = [
     category: "Motor",
     title: "Sitting Up",
     ageRange: "6-8 months",
+    icon: Target,
     description: "Developing the core strength to sit independently changes their perspective and how they play.",
     transitionGuide: {
       steps: [
@@ -121,6 +132,7 @@ export const milestones: Milestone[] = [
     category: "Communication",
     title: "Social Smiling & Cooing",
     ageRange: "2-4 months",
+    icon: Smile,
     description: "Those first real smiles are heartwarming! They are learning that their expressions get a reaction from you.",
     transitionGuide: {
       steps: [
@@ -140,6 +152,7 @@ export const milestones: Milestone[] = [
     category: "Feeding",
     title: "Transition to Family Foods",
     ageRange: "12-15 months",
+    icon: Utensils,
     description: "Your toddler can now eat most of what the family eats, chopped into safe, bite-sized pieces.",
     transitionGuide: {
       steps: [
@@ -158,6 +171,7 @@ export const milestones: Milestone[] = [
     category: "Motor",
     title: "First Steps & Walking",
     ageRange: "11-15 months",
+    icon: Footprints,
     description: "Taking those first independent steps is a huge milestone! It marks the transition from baby to toddler.",
     transitionGuide: {
       steps: [
@@ -176,6 +190,7 @@ export const milestones: Milestone[] = [
     category: "Communication",
     title: "First Words",
     ageRange: "12-18 months",
+    icon: MessageSquare,
     description: "Your child is starting to use specific sounds to mean specific things. 'Mama' and 'Dada' usually lead the way!",
     transitionGuide: {
       steps: [
@@ -194,6 +209,7 @@ export const milestones: Milestone[] = [
     category: "Sleep",
     title: "One Nap Transition",
     ageRange: "14-18 months",
+    icon: Moon,
     description: "Most toddlers move from two naps to one longer midday nap during this period.",
     transitionGuide: {
       steps: [
@@ -212,6 +228,7 @@ export const milestones: Milestone[] = [
     category: "Motor",
     title: "Running & Climbing",
     ageRange: "18-24 months",
+    icon: Footprints,
     description: "Your toddler is becoming much more coordinated and energetic, eager to explore their physical limits.",
     transitionGuide: {
       steps: [
@@ -230,6 +247,7 @@ export const milestones: Milestone[] = [
     category: "Communication",
     title: "Two-Word Phrases",
     ageRange: "20-24 months",
+    icon: MessageSquare,
     description: "Starting to link words like 'more milk' or 'bye-bye doggy' shows significant language growth.",
     transitionGuide: {
       steps: [

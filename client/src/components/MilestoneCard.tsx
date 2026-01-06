@@ -1,15 +1,9 @@
 import { Milestone } from "@shared/schema";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, CheckCircle2, Moon, Utensils, Activity, MessageCircle } from "lucide-react";
+import { ChevronDown, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const CategoryIcons = {
-  Feeding: Utensils,
-  Sleep: Moon,
-  Motor: Activity,
-  Communication: MessageCircle,
-};
+import { MilestoneWithIcon } from "@/lib/milestones";
 
 const CategoryColors = {
   Feeding: "text-orange-500 bg-orange-50",
@@ -19,14 +13,14 @@ const CategoryColors = {
 };
 
 interface MilestoneCardProps {
-  milestone: Milestone;
+  milestone: MilestoneWithIcon;
   isRelevant: boolean;
 }
 
 export function MilestoneCard({ milestone, isRelevant }: MilestoneCardProps) {
   const [expanded, setExpanded] = useState(false);
-  const Icon = CategoryIcons[milestone.category];
-  const colorClass = CategoryColors[milestone.category];
+  const Icon = milestone.icon;
+  const colorClass = CategoryColors[milestone.category as keyof typeof CategoryColors];
 
   return (
     <motion.div
@@ -46,7 +40,7 @@ export function MilestoneCard({ milestone, isRelevant }: MilestoneCardProps) {
         <div className="flex items-start justify-between">
           <div className="flex items-center space-x-4">
             <div className={cn("p-3 rounded-2xl", colorClass)}>
-              <Icon className="h-6 w-6" />
+              {Icon && <Icon className="h-6 w-6" />}
             </div>
             <div>
               <div className="flex items-center space-x-2">

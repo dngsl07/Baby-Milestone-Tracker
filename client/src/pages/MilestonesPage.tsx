@@ -24,11 +24,17 @@ export default function MilestonesPage() {
     return Math.abs(startAge - ageMonths) <= 2; 
   };
 
-  // Sort: Relevant first
+  // Relevance sorting + Ascending age sorting
   const sortedMilestones = [...filteredMilestones].sort((a, b) => {
+    // 1. Relevance sorting (Priority)
     const aRel = isRelevant(a.ageRange) ? 1 : 0;
     const bRel = isRelevant(b.ageRange) ? 1 : 0;
-    return bRel - aRel; // Descending
+    if (bRel !== aRel) return bRel - aRel;
+
+    // 2. Ascending age sorting
+    const aAge = parseInt(a.ageRange.split("-")[0]);
+    const bAge = parseInt(b.ageRange.split("-")[0]);
+    return aAge - bAge;
   });
 
   return (
