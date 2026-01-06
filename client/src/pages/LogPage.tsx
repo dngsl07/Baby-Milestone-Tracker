@@ -116,13 +116,13 @@ export default function LogPage() {
 
       <main className="px-6 space-y-8">
         <section className="bg-card p-6 rounded-3xl border border-border/50 shadow-sm">
-          <h2 className="text-sm font-bold text-muted-foreground uppercase tracking-wide mb-6">Milk Intake - Last 7 Days</h2>
-          <IntakeChart logs={milkLogs} />
+          <h2 className="text-sm font-bold text-muted-foreground uppercase tracking-wide mb-6">Last 7 Days</h2>
+          <IntakeChart logs={logs} />
           
           <div className="mt-6 p-4 bg-secondary/30 rounded-2xl text-sm text-muted-foreground">
             <p>
               <span className="font-bold text-secondary-foreground">Insight: </span> 
-              Typical intake for this age is roughly 750-900ml per day. You're doing great!
+              Track daily milk intake and sleep patterns to spot trends over time.
             </p>
           </div>
         </section>
