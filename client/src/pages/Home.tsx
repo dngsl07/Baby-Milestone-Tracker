@@ -134,8 +134,17 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20 w-full overflow-x-hidden">
-      <header className="px-6 pt-12 pb-6 bg-gradient-to-b from-secondary/30 to-background">
+    <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20 w-full overflow-x-hidden relative">
+      {/* Decorative background blobs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div className="absolute -top-20 -right-20 w-72 h-72 bg-pink-200/30 dark:bg-pink-900/20 rounded-full blur-3xl" />
+        <div className="absolute top-40 -left-32 w-64 h-64 bg-blue-200/30 dark:bg-blue-900/20 rounded-full blur-3xl" />
+        <div className="absolute top-[60%] right-10 w-48 h-48 bg-yellow-200/30 dark:bg-yellow-900/20 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 left-20 w-56 h-56 bg-purple-200/20 dark:bg-purple-900/15 rounded-full blur-3xl" />
+        <div className="absolute top-1/3 right-1/4 w-32 h-32 bg-teal-200/25 dark:bg-teal-900/15 rounded-full blur-2xl" />
+      </div>
+
+      <header className="px-6 pt-12 pb-6 bg-gradient-to-b from-secondary/30 to-transparent relative z-10">
         <div className="flex items-center justify-between gap-2 mb-2">
           <h1 className="text-3xl font-display font-bold text-foreground">
             Hi, {profile.name}
@@ -152,7 +161,7 @@ export default function Home() {
         </p>
       </header>
 
-      <main className="px-6 space-y-8">
+      <main className="px-6 space-y-8 relative z-10">
         <div className="bg-emerald-50/50 dark:bg-emerald-950/30 p-6 rounded-3xl border border-emerald-100 dark:border-emerald-900/50">
           <div className="flex gap-4">
             <div className="h-10 w-10 bg-white dark:bg-emerald-950 rounded-full flex items-center justify-center flex-shrink-0 text-emerald-500 shadow-sm">
