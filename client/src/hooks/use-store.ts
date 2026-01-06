@@ -55,22 +55,29 @@ export function useStore() {
   const addLog = (data: InsertLog) => {
     if (!profile) return;
 
+    const logType = data.type || "milk";
     const newLog: Log = {
-      ...data,
-      id: Date.now(), // Simple ID generation
+      id: Date.now(),
       profileId: profile.id,
       timestamp: new Date().toISOString(),
+      amountMl: data.amountMl || 0,
+      sleepHours: data.sleepHours || null,
       note: data.note || null,
-      type: data.type || "milk",
+      type: logType,
     };
 
     try {
       const updatedLogs = [newLog, ...logs];
       localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(updatedLogs));
       setLogsState(updatedLogs);
+      
+      const description = logType === "sleep" 
+        ? `${data.sleepHours || 0} hours of sleep recorded.`
+        : `${newLog.amountMl}ml recorded.`;
+      
       toast({
         title: "Log Added",
-        description: `${newLog.amountMl}ml recorded.`,
+        description,
       });
       return newLog;
     } catch (err) {

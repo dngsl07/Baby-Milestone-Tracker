@@ -18,6 +18,7 @@ export const logs = pgTable("logs", {
   profileId: integer("profile_id").notNull(),
   timestamp: text("timestamp").notNull(), // ISO Date string
   amountMl: integer("amount_ml").notNull(),
+  sleepHours: text("sleep_hours"), // Store as text for decimal precision
   note: text("note"),
   type: text("type", { enum: ["milk", "sleep", "diaper"] }).default("milk"),
 });
@@ -34,12 +35,13 @@ export const insertProfileSchema = createInsertSchema(profiles).omit({
 export const insertLogSchema = createInsertSchema(logs).omit({ 
   id: true 
 }).extend({
-  amountMl: z.number().min(0, "Amount must be positive"),
+  amountMl: z.number().min(0, "Amount must be positive").optional().default(0),
+  sleepHours: z.string().optional(),
 });
 
 export type Profile = typeof profiles.$inferSelect;
 export type InsertProfile = z.infer<typeof insertProfileSchema>;
-export type Log = typeof logs.$inferSelect;
+export type Log = typeof logs.$inferSelect & { sleepHours?: string | null };
 export type InsertLog = z.infer<typeof insertLogSchema>;
 
 // Mock Data Types for Milestones
