@@ -352,12 +352,12 @@ export default function LogPage() {
                           <Clock className="h-3 w-3" />
                           {log.type === "sleep" && log.sleepStart && log.sleepEnd ? (
                             <span>
-                              {format(parseISO(log.sleepStart), "h:mm a")} - {format(parseISO(log.sleepEnd), "h:mm a · MMM d")}
+                              {format(parseISO(log.sleepStart), "h:mm a")} - {format(parseISO(log.sleepEnd), "h:mm a")} · {format(parseISO(log.sleepEnd), "EEE, MMM d, yyyy")}
                             </span>
                           ) : log.type === "milk" && log.feedTime ? (
-                            <span>{format(parseISO(log.feedTime), "h:mm a · MMM d")}</span>
+                            <span>{format(parseISO(log.feedTime), "h:mm a · EEE, MMM d, yyyy")}</span>
                           ) : (
-                            <span>{format(parseISO(log.timestamp), "h:mm a · MMM d")}</span>
+                            <span>{format(parseISO(log.timestamp), "h:mm a · EEE, MMM d, yyyy")}</span>
                           )}
                         </div>
                       </div>
