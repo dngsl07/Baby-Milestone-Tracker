@@ -33,7 +33,9 @@ export const insertProfileSchema = createInsertSchema(profiles).omit({
 });
 
 export const insertLogSchema = createInsertSchema(logs).omit({ 
-  id: true 
+  id: true,
+  profileId: true,
+  timestamp: true,
 }).extend({
   amountMl: z.number().min(0, "Amount must be positive").optional().default(0),
   sleepHours: z.string().optional(),
