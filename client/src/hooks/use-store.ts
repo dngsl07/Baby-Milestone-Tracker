@@ -62,6 +62,9 @@ export function useStore() {
       timestamp: new Date().toISOString(),
       amountMl: data.amountMl || 0,
       sleepHours: data.sleepHours || null,
+      feedTime: data.feedTime || null,
+      sleepStart: data.sleepStart || null,
+      sleepEnd: data.sleepEnd || null,
       note: data.note || null,
       type: logType,
     };

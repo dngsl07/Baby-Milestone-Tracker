@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Trash2, Plus, Clock, Droplets, Moon } from "lucide-react";
-import { format, parseISO } from "date-fns";
+import { format, parseISO, differenceInMinutes } from "date-fns";
 import { IntakeChart } from "@/components/IntakeChart";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -22,6 +22,25 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useState } from "react";
 import { Textarea } from "@/components/ui/textarea";
 
+function formatDuration(startTime: string, endTime: string): string {
+  const start = parseISO(startTime);
+  const end = parseISO(endTime);
+  const totalMinutes = Math.max(0, differenceInMinutes(end, start));
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  if (totalMinutes === 0) return "0m";
+  if (hours === 0) return `${minutes}m`;
+  if (minutes === 0) return `${hours}h`;
+  return `${hours}h ${minutes}m`;
+}
+
+function getCurrentDateTimeLocal(): string {
+  const now = new Date();
+  const offset = now.getTimezoneOffset();
+  const local = new Date(now.getTime() - offset * 60 * 1000);
+  return local.toISOString().slice(0, 16);
+}
+
 export default function LogPage() {
   const { logs, addLog, deleteLog, profile } = useStore();
   const [open, setOpen] = useState(false);
@@ -32,7 +51,8 @@ export default function LogPage() {
     defaultValues: {
       amountMl: 120,
       note: "",
-      type: "milk"
+      type: "milk",
+      feedTime: getCurrentDateTimeLocal()
     },
   });
 
@@ -42,19 +62,45 @@ export default function LogPage() {
       sleepHours: "",
       note: "",
       type: "sleep",
-      amountMl: 0
+      amountMl: 0,
+      sleepStart: getCurrentDateTimeLocal(),
+      sleepEnd: getCurrentDateTimeLocal()
     },
   });
 
   const onMilkSubmit = (data: InsertLog) => {
-    addLog({ ...data, type: "milk" });
-    milkForm.reset({ amountMl: 120, note: "", type: "milk" });
+    const feedTimeISO = data.feedTime ? new Date(data.feedTime).toISOString() : new Date().toISOString();
+    addLog({ ...data, type: "milk", feedTime: feedTimeISO });
+    milkForm.reset({ amountMl: 120, note: "", type: "milk", feedTime: getCurrentDateTimeLocal() });
     setOpen(false);
   };
 
   const onSleepSubmit = (data: InsertLog) => {
-    addLog({ ...data, type: "sleep", amountMl: 0 });
-    sleepForm.reset({ sleepHours: "", note: "", type: "sleep", amountMl: 0 });
+    const sleepStartISO = data.sleepStart ? new Date(data.sleepStart).toISOString() : new Date().toISOString();
+    const sleepEndISO = data.sleepEnd ? new Date(data.sleepEnd).toISOString() : new Date().toISOString();
+    
+    const start = new Date(sleepStartISO);
+    const end = new Date(sleepEndISO);
+    
+    if (end <= start) {
+      sleepForm.setError("sleepEnd", { 
+        type: "manual", 
+        message: "Wake time must be after sleep time" 
+      });
+      return;
+    }
+    
+    const durationHours = ((end.getTime() - start.getTime()) / (1000 * 60 * 60)).toFixed(1);
+    
+    addLog({ 
+      ...data, 
+      type: "sleep", 
+      amountMl: 0, 
+      sleepStart: sleepStartISO, 
+      sleepEnd: sleepEndISO,
+      sleepHours: durationHours
+    });
+    sleepForm.reset({ sleepHours: "", note: "", type: "sleep", amountMl: 0, sleepStart: getCurrentDateTimeLocal(), sleepEnd: getCurrentDateTimeLocal() });
     setOpen(false);
   };
 
@@ -69,8 +115,7 @@ export default function LogPage() {
       </header>
 
       <main className="px-6 space-y-8">
-        {/* Weekly Chart */}
-        <section className="bg-white p-6 rounded-3xl border border-border/50 shadow-sm">
+        <section className="bg-card p-6 rounded-3xl border border-border/50 shadow-sm">
           <h2 className="text-sm font-bold text-muted-foreground uppercase tracking-wide mb-6">Milk Intake - Last 7 Days</h2>
           <IntakeChart logs={milkLogs} />
           
@@ -82,13 +127,19 @@ export default function LogPage() {
           </div>
         </section>
 
-        {/* Log Entry Section */}
         <section>
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between gap-2 mb-4">
             <h2 className="text-lg font-bold text-foreground">Recent History</h2>
-            <Dialog open={open} onOpenChange={setOpen}>
+            <Dialog open={open} onOpenChange={(isOpen) => {
+              setOpen(isOpen);
+              if (isOpen) {
+                milkForm.setValue("feedTime", getCurrentDateTimeLocal());
+                sleepForm.setValue("sleepStart", getCurrentDateTimeLocal());
+                sleepForm.setValue("sleepEnd", getCurrentDateTimeLocal());
+              }
+            }}>
               <DialogTrigger asChild>
-                <Button size="icon" className="rounded-full shadow-lg bg-primary hover:bg-primary/90" data-testid="button-add-log">
+                <Button size="icon" className="rounded-full shadow-lg bg-primary" data-testid="button-add-log">
                   <Plus className="h-4 w-4" />
                 </Button>
               </DialogTrigger>
@@ -96,7 +147,7 @@ export default function LogPage() {
                 <DialogHeader>
                   <DialogTitle className="font-display text-2xl text-center">Add Entry</DialogTitle>
                   <DialogDescription className="text-center text-muted-foreground">
-                    Log milk intake or sleep hours
+                    Log milk intake or sleep
                   </DialogDescription>
                 </DialogHeader>
                 
@@ -143,13 +194,35 @@ export default function LogPage() {
 
                         <FormField
                           control={milkForm.control}
+                          name="feedTime"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-muted-foreground flex items-center gap-2">
+                                <Clock className="h-4 w-4" /> Feed Time
+                              </FormLabel>
+                              <FormControl>
+                                <Input 
+                                  type="datetime-local"
+                                  className="rounded-xl bg-muted/30 border-transparent focus:bg-card transition-all"
+                                  {...field}
+                                  value={field.value ?? ""}
+                                  data-testid="input-feed-time"
+                                />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+
+                        <FormField
+                          control={milkForm.control}
                           name="note"
                           render={({ field }) => (
                             <FormItem>
                               <FormControl>
                                 <Textarea 
                                   placeholder="Add a note (e.g. fussy, slept after)..." 
-                                  className="resize-none rounded-2xl bg-muted/30 border-transparent focus:bg-white transition-all"
+                                  className="resize-none rounded-2xl bg-muted/30 border-transparent focus:bg-card transition-all"
                                   {...field}
                                   value={field.value ?? ""}
                                   data-testid="input-milk-note"
@@ -170,33 +243,51 @@ export default function LogPage() {
                   <TabsContent value="sleep">
                     <Form {...sleepForm}>
                       <form onSubmit={sleepForm.handleSubmit(onSleepSubmit)} className="space-y-6 py-4">
-                        <FormField
-                          control={sleepForm.control}
-                          name="sleepHours"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel className="text-center block text-muted-foreground">Sleep Duration</FormLabel>
-                              <div className="flex flex-col items-center justify-center p-6 bg-purple-50 rounded-3xl">
+                        <div className="grid grid-cols-2 gap-4">
+                          <FormField
+                            control={sleepForm.control}
+                            name="sleepStart"
+                            render={({ field }) => (
+                              <FormItem>
+                                <FormLabel className="text-muted-foreground flex items-center gap-2">
+                                  <Moon className="h-4 w-4" /> Fell Asleep
+                                </FormLabel>
                                 <FormControl>
-                                  <div className="relative w-32">
-                                    <Input 
-                                      type="number" 
-                                      step="0.5"
-                                      min="0"
-                                      max="24"
-                                      className="text-center text-4xl font-bold h-20 bg-transparent border-none focus-visible:ring-0 p-0" 
-                                      value={field.value || ""}
-                                      onChange={e => field.onChange(e.target.value)}
-                                      data-testid="input-sleep-hours"
-                                    />
-                                    <span className="absolute right-0 bottom-6 text-sm font-medium text-muted-foreground">hrs</span>
-                                  </div>
+                                  <Input 
+                                    type="datetime-local"
+                                    className="rounded-xl bg-purple-50 dark:bg-purple-950/30 border-transparent focus:bg-card transition-all text-sm"
+                                    {...field}
+                                    value={field.value ?? ""}
+                                    data-testid="input-sleep-start"
+                                  />
                                 </FormControl>
                                 <FormMessage />
-                              </div>
-                            </FormItem>
-                          )}
-                        />
+                              </FormItem>
+                            )}
+                          />
+
+                          <FormField
+                            control={sleepForm.control}
+                            name="sleepEnd"
+                            render={({ field }) => (
+                              <FormItem>
+                                <FormLabel className="text-muted-foreground flex items-center gap-2">
+                                  <Clock className="h-4 w-4" /> Woke Up
+                                </FormLabel>
+                                <FormControl>
+                                  <Input 
+                                    type="datetime-local"
+                                    className="rounded-xl bg-purple-50 dark:bg-purple-950/30 border-transparent focus:bg-card transition-all text-sm"
+                                    {...field}
+                                    value={field.value ?? ""}
+                                    data-testid="input-sleep-end"
+                                  />
+                                </FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )}
+                          />
+                        </div>
 
                         <FormField
                           control={sleepForm.control}
@@ -206,7 +297,7 @@ export default function LogPage() {
                               <FormControl>
                                 <Textarea 
                                   placeholder="Add a note (e.g. nap, restless)..." 
-                                  className="resize-none rounded-2xl bg-muted/30 border-transparent focus:bg-white transition-all"
+                                  className="resize-none rounded-2xl bg-muted/30 border-transparent focus:bg-card transition-all"
                                   {...field}
                                   value={field.value ?? ""}
                                   data-testid="input-sleep-note"
@@ -239,25 +330,35 @@ export default function LogPage() {
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, height: 0 }}
-                    className="group flex items-center justify-between bg-white p-4 rounded-2xl border border-border/40 shadow-sm hover:shadow-md transition-all"
+                    className="group flex items-center justify-between bg-card p-4 rounded-2xl border border-border/40 shadow-sm hover:shadow-md transition-all"
                     data-testid={`log-entry-${log.id}`}
                   >
                     <div className="flex items-center gap-4">
                       <div className={`h-12 w-12 rounded-xl flex items-center justify-center ${
-                        log.type === "sleep" ? "bg-purple-50 text-purple-500" : "bg-blue-50 text-blue-500"
+                        log.type === "sleep" ? "bg-purple-50 dark:bg-purple-950/50 text-purple-500" : "bg-blue-50 dark:bg-blue-950/50 text-blue-500"
                       }`}>
                         {log.type === "sleep" ? <Moon className="h-5 w-5" /> : <Droplets className="h-5 w-5" />}
                       </div>
                       <div>
                         <p className="font-bold text-foreground">
                           {log.type === "sleep" 
-                            ? `${log.sleepHours || 0} hours` 
+                            ? (log.sleepStart && log.sleepEnd 
+                                ? formatDuration(log.sleepStart, log.sleepEnd)
+                                : `${log.sleepHours || 0} hours`)
                             : `${log.amountMl} ml`
                           }
                         </p>
                         <div className="flex items-center text-xs text-muted-foreground gap-2">
                           <Clock className="h-3 w-3" />
-                          {format(parseISO(log.timestamp), "h:mm a · MMM d")}
+                          {log.type === "sleep" && log.sleepStart && log.sleepEnd ? (
+                            <span>
+                              {format(parseISO(log.sleepStart), "h:mm a")} - {format(parseISO(log.sleepEnd), "h:mm a · MMM d")}
+                            </span>
+                          ) : log.type === "milk" && log.feedTime ? (
+                            <span>{format(parseISO(log.feedTime), "h:mm a · MMM d")}</span>
+                          ) : (
+                            <span>{format(parseISO(log.timestamp), "h:mm a · MMM d")}</span>
+                          )}
                         </div>
                       </div>
                     </div>
