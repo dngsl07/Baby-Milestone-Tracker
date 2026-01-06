@@ -153,6 +153,20 @@ export default function Home() {
       </header>
 
       <main className="px-6 space-y-8">
+        <div className="bg-emerald-50/50 dark:bg-emerald-950/30 p-6 rounded-3xl border border-emerald-100 dark:border-emerald-900/50">
+          <div className="flex gap-4">
+            <div className="h-10 w-10 bg-white dark:bg-emerald-950 rounded-full flex items-center justify-center flex-shrink-0 text-emerald-500 shadow-sm">
+              <Activity className="h-5 w-5" />
+            </div>
+            <div>
+              <h4 className="font-bold text-emerald-900 dark:text-emerald-100 text-sm mb-1">Parent Note</h4>
+              <p className="text-sm text-emerald-800/80 dark:text-emerald-200/80 leading-relaxed">
+                "Remember, every baby develops at their own unique pace. These milestones are just a guide, not a grade."
+              </p>
+            </div>
+          </div>
+        </div>
+
         <section>
           <div className="flex items-center justify-between gap-2 mb-4">
             <h2 className="text-lg font-bold text-foreground">Past 24 Hours</h2>
@@ -256,20 +270,6 @@ export default function Home() {
             ))}
           </div>
         </section>
-
-        <div className="bg-emerald-50/50 dark:bg-emerald-950/30 p-6 rounded-3xl border border-emerald-100 dark:border-emerald-900/50 mb-8">
-          <div className="flex gap-4">
-            <div className="h-10 w-10 bg-white dark:bg-emerald-950 rounded-full flex items-center justify-center flex-shrink-0 text-emerald-500 shadow-sm">
-              <Activity className="h-5 w-5" />
-            </div>
-            <div>
-              <h4 className="font-bold text-emerald-900 dark:text-emerald-100 text-sm mb-1">Parent Note</h4>
-              <p className="text-sm text-emerald-800/80 dark:text-emerald-200/80 leading-relaxed">
-                "Remember, every baby develops at their own unique pace. These milestones are just a guide, not a grade."
-              </p>
-            </div>
-          </div>
-        </div>
       </main>
 
       <Navigation />
