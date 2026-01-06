@@ -2,9 +2,17 @@
 
 ## Overview
 
-BabySteps is a baby tracking application designed to help parents monitor their infant's feeding, sleep, and developmental milestones. The app provides a friendly, pastel-themed interface for logging milk intake, viewing weekly trends via charts, and exploring age-appropriate developmental milestones with transition guides.
+BabySteps is a baby tracking application designed to help parents monitor their infant's feeding, sleep, growth, and developmental milestones. The app provides a friendly, pastel-themed interface for logging milk intake, sleep sessions, height/weight measurements, viewing weekly trends via charts, and exploring age-appropriate developmental milestones with transition guides.
 
 The application uses a local-first architecture where data is primarily stored in the browser's localStorage, with an Express backend that supports both in-memory storage and PostgreSQL for future scaling.
+
+## Recent Changes
+
+- **Growth Tracking**: Added height/weight measurement tracking with WHO growth chart visualization
+- **WHO Percentiles**: Baby measurements are plotted against WHO 2006 Child Growth Standards (0-24 months)
+- **Sex Selection**: Added baby's sex field during onboarding for accurate growth curve display
+- **Hypothetical Data**: Shows sample growth data when no measurements exist to preview the chart
+- **24-Hour Summaries**: Homepage displays milk intake and sleep totals for past 24 hours with trend insights
 
 ## User Preferences
 

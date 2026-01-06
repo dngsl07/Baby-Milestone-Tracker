@@ -1,13 +1,28 @@
+import { useState } from "react";
 import { useStore } from "@/hooks/use-store";
 import { Navigation } from "@/components/Navigation";
 import { Button } from "@/components/ui/button";
-import { Baby, LogOut, Trash2 } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card } from "@/components/ui/card";
+import { LogOut, Trash2, Plus, Ruler, Scale, TrendingUp } from "lucide-react";
 import { useLocation } from "wouter";
-import { differenceInDays, parseISO, format } from "date-fns";
+import { differenceInDays, differenceInMonths, parseISO, format } from "date-fns";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, ComposedChart } from "recharts";
+import { 
+  boysWeightForAge, girlsWeightForAge, 
+  boysHeightForAge, girlsHeightForAge,
+  getWeightPercentile, getHeightPercentile 
+} from "@/lib/who-growth-data";
 
 export default function ProfilePage() {
-  const { profile, clearData } = useStore();
+  const { profile, growthMeasurements, addGrowthMeasurement, clearData } = useStore();
   const [, setLocation] = useLocation();
+  const [showForm, setShowForm] = useState(false);
+  const [date, setDate] = useState(format(new Date(), "yyyy-MM-dd"));
+  const [weight, setWeight] = useState("");
+  const [height, setHeight] = useState("");
+  const [chartType, setChartType] = useState<"weight" | "height">("weight");
 
   const handleReset = () => {
     if (confirm("Are you sure? This will delete all data permanently.")) {
@@ -19,12 +34,73 @@ export default function ProfilePage() {
   if (!profile) return null;
 
   const daysOld = differenceInDays(new Date(), parseISO(profile.birthDate));
+  const ageMonths = differenceInMonths(new Date(), parseISO(profile.birthDate));
+
+  const babySex = (profile.sex as "male" | "female") || "male";
+
+  const handleAddMeasurement = () => {
+    if (!weight && !height) return;
+    
+    addGrowthMeasurement({
+      date,
+      weightKg: weight || undefined,
+      heightCm: height || undefined,
+      sex: babySex,
+    });
+    
+    setWeight("");
+    setHeight("");
+    setShowForm(false);
+  };
+
+  const latestMeasurement = growthMeasurements[growthMeasurements.length - 1];
+  const latestWeight = latestMeasurement?.weightKg ? parseFloat(latestMeasurement.weightKg) : null;
+  const latestHeight = latestMeasurement?.heightCm ? parseFloat(latestMeasurement.heightCm) : null;
+
+  const weightPercentile = latestWeight 
+    ? Math.round(getWeightPercentile(babySex, ageMonths, latestWeight)) 
+    : null;
+  const heightPercentile = latestHeight 
+    ? Math.round(getHeightPercentile(babySex, ageMonths, latestHeight)) 
+    : null;
+
+  const whoData = chartType === "weight" 
+    ? (babySex === "male" ? boysWeightForAge : girlsWeightForAge)
+    : (babySex === "male" ? boysHeightForAge : girlsHeightForAge);
+
+  const hasRealData = growthMeasurements.length > 0;
+
+  const chartData = whoData.map(d => {
+    const measurement = growthMeasurements.find(m => {
+      const mAge = differenceInMonths(parseISO(m.date), parseISO(profile.birthDate));
+      return Math.abs(mAge - d.age) < 0.5;
+    });
+    
+    let actualValue = chartType === "weight" 
+      ? (measurement?.weightKg ? parseFloat(measurement.weightKg) : null)
+      : (measurement?.heightCm ? parseFloat(measurement.heightCm) : null);
+    
+    if (!hasRealData && d.age <= Math.min(ageMonths + 1, 24)) {
+      const variation = Math.sin(d.age * 0.5) * 0.3;
+      actualValue = d.p50 + (d.p85 - d.p50) * (0.3 + variation * 0.2);
+    }
+    
+    return {
+      age: d.age,
+      p3: d.p3,
+      p15: d.p15,
+      p50: d.p50,
+      p85: d.p85,
+      p97: d.p97,
+      actual: actualValue,
+    };
+  });
 
   return (
     <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20 w-full overflow-x-hidden">
       <div className="bg-secondary/30 pt-12 pb-20 px-6 rounded-b-[3rem]">
         <div className="flex flex-col items-center">
-          <div className="h-24 w-24 bg-white rounded-full shadow-lg flex items-center justify-center text-4xl font-display font-bold text-primary mb-4 border-4 border-white">
+          <div className="h-24 w-24 bg-white dark:bg-card rounded-full shadow-lg flex items-center justify-center text-4xl font-display font-bold text-primary mb-4 border-4 border-white dark:border-card">
             {profile.name[0]}
           </div>
           <h1 className="text-3xl font-display font-bold text-foreground">{profile.name}</h1>
@@ -33,7 +109,7 @@ export default function ProfilePage() {
       </div>
 
       <main className="px-6 -mt-10 space-y-6">
-        <div className="bg-white p-6 rounded-3xl shadow-lg shadow-black/5 border border-border/50 space-y-4">
+        <Card className="p-6 rounded-3xl shadow-lg shadow-black/5 border border-border/50 space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="p-4 rounded-2xl bg-muted/30">
               <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold mb-1">Birthday</p>
@@ -44,13 +120,201 @@ export default function ProfilePage() {
               <p className="text-lg font-bold text-foreground capitalize">{profile.feedingType}</p>
             </div>
           </div>
-        </div>
+        </Card>
+
+        <Card className="p-6 rounded-3xl shadow-lg shadow-black/5 border border-border/50 space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
+              <TrendingUp className="h-5 w-5 text-primary" />
+              Growth Tracking
+            </h2>
+            <Button 
+              size="sm" 
+              onClick={() => setShowForm(!showForm)}
+              data-testid="button-add-measurement"
+            >
+              <Plus className="h-4 w-4 mr-1" />
+              Add
+            </Button>
+          </div>
+
+          {showForm && (
+            <div className="p-4 rounded-2xl bg-muted/30 space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="date">Date</Label>
+                <Input 
+                  type="date" 
+                  value={date} 
+                  onChange={(e) => setDate(e.target.value)}
+                  data-testid="input-measurement-date"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="weight" className="flex items-center gap-1">
+                    <Scale className="h-3 w-3" /> Weight (kg)
+                  </Label>
+                  <Input 
+                    type="number" 
+                    step="0.1"
+                    placeholder="e.g. 5.5"
+                    value={weight} 
+                    onChange={(e) => setWeight(e.target.value)}
+                    data-testid="input-weight"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="height" className="flex items-center gap-1">
+                    <Ruler className="h-3 w-3" /> Height (cm)
+                  </Label>
+                  <Input 
+                    type="number" 
+                    step="0.1"
+                    placeholder="e.g. 60"
+                    value={height} 
+                    onChange={(e) => setHeight(e.target.value)}
+                    data-testid="input-height"
+                  />
+                </div>
+              </div>
+              <Button onClick={handleAddMeasurement} className="w-full" data-testid="button-save-measurement">
+                Save Measurement
+              </Button>
+            </div>
+          )}
+
+          {latestMeasurement && (
+            <div className="grid grid-cols-2 gap-4">
+              {latestWeight && (
+                <div className="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/30">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Scale className="h-4 w-4 text-blue-500" />
+                    <p className="text-xs text-blue-600 dark:text-blue-400 uppercase tracking-wider font-semibold">Weight</p>
+                  </div>
+                  <p className="text-2xl font-bold text-foreground">{latestWeight} kg</p>
+                  {weightPercentile !== null && (
+                    <p className="text-xs text-muted-foreground mt-1">
+                      {weightPercentile}th percentile
+                    </p>
+                  )}
+                </div>
+              )}
+              {latestHeight && (
+                <div className="p-4 rounded-2xl bg-purple-50 dark:bg-purple-950/30">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Ruler className="h-4 w-4 text-purple-500" />
+                    <p className="text-xs text-purple-600 dark:text-purple-400 uppercase tracking-wider font-semibold">Height</p>
+                  </div>
+                  <p className="text-2xl font-bold text-foreground">{latestHeight} cm</p>
+                  {heightPercentile !== null && (
+                    <p className="text-xs text-muted-foreground mt-1">
+                      {heightPercentile}th percentile
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="space-y-4">
+              <div className="flex gap-2">
+                <Button 
+                  variant={chartType === "weight" ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setChartType("weight")}
+                  data-testid="button-chart-weight"
+                >
+                  <Scale className="h-4 w-4 mr-1" />
+                  Weight
+                </Button>
+                <Button 
+                  variant={chartType === "height" ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setChartType("height")}
+                  data-testid="button-chart-height"
+                >
+                  <Ruler className="h-4 w-4 mr-1" />
+                  Height
+                </Button>
+              </div>
+
+              <div className="h-64 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <ComposedChart data={chartData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                    <XAxis 
+                      dataKey="age" 
+                      tick={{ fontSize: 10 }}
+                      label={{ value: 'Age (months)', position: 'bottom', fontSize: 10, offset: -5 }}
+                    />
+                    <YAxis 
+                      tick={{ fontSize: 10 }}
+                      label={{ 
+                        value: chartType === "weight" ? 'Weight (kg)' : 'Height (cm)', 
+                        angle: -90, 
+                        position: 'insideLeft',
+                        fontSize: 10,
+                        offset: 15
+                      }}
+                    />
+                    <Tooltip 
+                      contentStyle={{ 
+                        backgroundColor: 'hsl(var(--card))', 
+                        border: '1px solid hsl(var(--border))',
+                        borderRadius: '8px',
+                        fontSize: '12px'
+                      }}
+                      formatter={(value: number, name: string) => {
+                        if (name === "actual") return [value, "Your baby"];
+                        return [value, name.toUpperCase()];
+                      }}
+                    />
+                    <Area 
+                      type="monotone" 
+                      dataKey="p97" 
+                      stroke="none" 
+                      fill="hsl(var(--muted))" 
+                      fillOpacity={0.3}
+                    />
+                    <Area 
+                      type="monotone" 
+                      dataKey="p3" 
+                      stroke="none" 
+                      fill="hsl(var(--background))" 
+                      fillOpacity={1}
+                    />
+                    <Line type="monotone" dataKey="p3" stroke="hsl(var(--muted-foreground))" strokeWidth={1} dot={false} strokeDasharray="3 3" />
+                    <Line type="monotone" dataKey="p50" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="p97" stroke="hsl(var(--muted-foreground))" strokeWidth={1} dot={false} strokeDasharray="3 3" />
+                    <Line 
+                      type="monotone" 
+                      dataKey="actual" 
+                      stroke="hsl(142 76% 36%)" 
+                      strokeWidth={3} 
+                      dot={{ fill: "hsl(142 76% 36%)", strokeWidth: 2, r: 4 }}
+                      connectNulls
+                    />
+                  </ComposedChart>
+                </ResponsiveContainer>
+              </div>
+              <p className="text-xs text-muted-foreground text-center">
+                WHO Growth Standards • Dashed lines show 3rd and 97th percentiles
+              </p>
+          </div>
+
+          {growthMeasurements.length === 0 && !showForm && (
+            <p className="text-sm text-muted-foreground text-center py-4">
+              Showing sample data. Add measurements to see your baby's actual growth.
+            </p>
+          )}
+        </Card>
 
         <div className="space-y-3">
           <Button 
             variant="outline" 
-            className="w-full h-14 rounded-2xl justify-between px-6 text-foreground hover:text-destructive hover:bg-destructive/5 hover:border-destructive/30 group transition-all"
+            className="w-full h-14 rounded-2xl justify-between px-6 text-foreground group transition-all"
             onClick={handleReset}
+            data-testid="button-reset-data"
           >
             <span className="flex items-center gap-3 font-medium">
               <Trash2 className="h-5 w-5 text-muted-foreground group-hover:text-destructive" />
@@ -60,8 +324,9 @@ export default function ProfilePage() {
           
           <Button 
             variant="ghost" 
-            className="w-full h-12 rounded-xl text-muted-foreground hover:bg-transparent"
+            className="w-full h-12 rounded-xl text-muted-foreground"
             onClick={() => setLocation("/onboarding")}
+            data-testid="button-edit-profile"
           >
             <LogOut className="h-4 w-4 mr-2" />
             Edit Profile

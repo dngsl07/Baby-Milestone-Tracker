@@ -10,7 +10,17 @@ export const profiles = pgTable("profiles", {
   name: text("name").notNull(),
   birthDate: text("birth_date").notNull(), // ISO Date string
   feedingType: text("feeding_type", { enum: ["breast", "formula", "mixed"] }).notNull(),
+  sex: text("sex", { enum: ["male", "female"] }).default("male"),
   createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const growthMeasurements = pgTable("growth_measurements", {
+  id: serial("id").primaryKey(),
+  profileId: integer("profile_id").notNull(),
+  date: text("date").notNull(), // ISO Date string
+  weightKg: text("weight_kg"), // Store as text for decimal precision
+  heightCm: text("height_cm"), // Store as text for decimal precision
+  sex: text("sex", { enum: ["male", "female"] }).notNull(),
 });
 
 export const logs = pgTable("logs", {
@@ -30,9 +40,9 @@ export const insertProfileSchema = createInsertSchema(profiles).omit({
   id: true, 
   createdAt: true 
 }).extend({
-  // Enforce non-empty name
   name: z.string().min(1, "Name is required"),
   birthDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format"),
+  sex: z.enum(["male", "female"]).optional().default("male"),
 });
 
 export const insertLogSchema = createInsertSchema(logs).omit({ 
@@ -47,6 +57,16 @@ export const insertLogSchema = createInsertSchema(logs).omit({
   sleepEnd: z.string().optional(),
 });
 
+export const insertGrowthSchema = createInsertSchema(growthMeasurements).omit({ 
+  id: true,
+  profileId: true,
+}).extend({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format"),
+  weightKg: z.string().optional(),
+  heightCm: z.string().optional(),
+  sex: z.enum(["male", "female"]),
+});
+
 export type Profile = typeof profiles.$inferSelect;
 export type InsertProfile = z.infer<typeof insertProfileSchema>;
 export type Log = typeof logs.$inferSelect & { 
@@ -56,6 +76,8 @@ export type Log = typeof logs.$inferSelect & {
   sleepEnd?: string | null;
 };
 export type InsertLog = z.infer<typeof insertLogSchema>;
+export type GrowthMeasurement = typeof growthMeasurements.$inferSelect;
+export type InsertGrowth = z.infer<typeof insertGrowthSchema>;
 
 // Mock Data Types for Milestones
 export interface Milestone {

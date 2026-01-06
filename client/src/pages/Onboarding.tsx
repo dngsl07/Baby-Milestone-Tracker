@@ -24,6 +24,7 @@ export default function Onboarding() {
       name: "",
       feedingType: "breast",
       birthDate: "",
+      sex: "male",
     },
   });
 
@@ -104,6 +105,38 @@ export default function Onboarding() {
                         />
                       </PopoverContent>
                     </Popover>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="sex"
+                render={({ field }) => (
+                  <FormItem className="space-y-3">
+                    <FormLabel>Baby's Sex</FormLabel>
+                    <FormControl>
+                      <RadioGroup
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                        className="grid grid-cols-2 gap-3"
+                      >
+                        {[
+                          { value: "male", label: "Boy" },
+                          { value: "female", label: "Girl" }
+                        ].map((option) => (
+                          <FormItem key={option.value}>
+                            <FormControl>
+                              <RadioGroupItem value={option.value} className="peer sr-only" />
+                            </FormControl>
+                            <FormLabel className="flex flex-col items-center justify-between rounded-xl border-2 border-muted bg-transparent p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 peer-data-[state=checked]:text-primary cursor-pointer transition-all">
+                              {option.label}
+                            </FormLabel>
+                          </FormItem>
+                        ))}
+                      </RadioGroup>
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
