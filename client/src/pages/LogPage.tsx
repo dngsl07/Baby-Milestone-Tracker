@@ -21,6 +21,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useState } from "react";
 import { Textarea } from "@/components/ui/textarea";
+import otterMascot from "@assets/generated_images/cute_baby_otter_mascot.png";
 
 function formatDuration(startTime: string, endTime: string): string {
   const start = parseISO(startTime);
@@ -110,8 +111,13 @@ export default function LogPage() {
   return (
     <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20 w-full overflow-x-hidden">
       <header className="px-6 py-8">
-        <h1 className="text-3xl font-display font-bold text-foreground">Daily Log</h1>
-        <p className="text-muted-foreground mt-1">Track {profile?.name}'s feeding and sleep</p>
+        <div className="flex items-center gap-3">
+          <img src={otterMascot} alt="Otter mascot" className="h-10 w-10 object-contain" />
+          <div>
+            <h1 className="text-3xl font-display font-bold text-foreground">Daily Log</h1>
+            <p className="text-muted-foreground mt-1">Track {profile?.name}'s feeding and sleep</p>
+          </div>
+        </div>
       </header>
 
       <main className="px-6 space-y-8">
