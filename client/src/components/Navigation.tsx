@@ -7,9 +7,9 @@ export function Navigation() {
 
   const navItems = [
     { href: "/", icon: Home, label: "Home" },
+    { href: "/profile", icon: Baby, label: "Baby" },
     { href: "/log", icon: Activity, label: "Log" },
     { href: "/milestones", icon: List, label: "Milestones" },
-    { href: "/profile", icon: Baby, label: "Baby" },
   ];
 
   return (
