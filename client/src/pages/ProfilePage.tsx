@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
-import { LogOut, Trash2, Plus, Ruler, Scale, TrendingUp } from "lucide-react";
+import { LogOut, Trash2, Ruler, Scale, TrendingUp } from "lucide-react";
 import { useLocation } from "wouter";
 import { differenceInDays, differenceInMonths, parseISO, format } from "date-fns";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, ComposedChart } from "recharts";
@@ -141,20 +141,10 @@ export default function ProfilePage() {
         </Card>
 
         <Card className="p-6 rounded-3xl shadow-lg shadow-black/5 border border-border/50 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-primary" />
-              Growth Tracking
-            </h2>
-            <Button 
-              size="sm" 
-              onClick={() => setShowForm(!showForm)}
-              data-testid="button-add-measurement"
-            >
-              <Plus className="h-4 w-4 mr-1" />
-              Add
-            </Button>
-          </div>
+          <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
+            <TrendingUp className="h-5 w-5 text-primary" />
+            Growth Tracking
+          </h2>
 
           {showForm && (
             <div className="p-4 rounded-2xl bg-muted/30 space-y-4">
@@ -195,44 +185,55 @@ export default function ProfilePage() {
                   />
                 </div>
               </div>
-              <Button onClick={handleAddMeasurement} className="w-full" data-testid="button-save-measurement">
-                Save Measurement
-              </Button>
+              <div className="flex gap-2">
+                <Button onClick={handleAddMeasurement} className="flex-1" data-testid="button-save-measurement">
+                  Save
+                </Button>
+                <Button variant="outline" onClick={() => setShowForm(false)} data-testid="button-cancel-measurement">
+                  Cancel
+                </Button>
+              </div>
             </div>
           )}
 
-          {latestMeasurement && (
-            <div className="grid grid-cols-2 gap-4">
-              {latestWeight && (
-                <div className="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/30">
-                  <div className="flex items-center gap-2 mb-1">
-                    <Scale className="h-4 w-4 text-blue-500" />
-                    <p className="text-xs text-blue-600 dark:text-blue-400 uppercase tracking-wider font-semibold">Weight</p>
-                  </div>
-                  <p className="text-2xl font-bold text-foreground">{latestWeight} kg</p>
-                  {weightPercentile !== null && (
-                    <p className="text-xs text-muted-foreground mt-1">
-                      {weightPercentile}th percentile
-                    </p>
-                  )}
-                </div>
-              )}
-              {latestHeight && (
-                <div className="p-4 rounded-2xl bg-purple-50 dark:bg-purple-950/30">
-                  <div className="flex items-center gap-2 mb-1">
-                    <Ruler className="h-4 w-4 text-purple-500" />
-                    <p className="text-xs text-purple-600 dark:text-purple-400 uppercase tracking-wider font-semibold">Height</p>
-                  </div>
-                  <p className="text-2xl font-bold text-foreground">{latestHeight} cm</p>
-                  {heightPercentile !== null && (
-                    <p className="text-xs text-muted-foreground mt-1">
-                      {heightPercentile}th percentile
-                    </p>
-                  )}
-                </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div 
+              className="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/30 cursor-pointer hover:ring-2 hover:ring-blue-300 dark:hover:ring-blue-700 transition-all"
+              onClick={() => setShowForm(true)}
+              data-testid="button-edit-weight"
+            >
+              <div className="flex items-center gap-2 mb-1">
+                <Scale className="h-4 w-4 text-blue-500" />
+                <p className="text-xs text-blue-600 dark:text-blue-400 uppercase tracking-wider font-semibold">Weight</p>
+              </div>
+              <p className="text-2xl font-bold text-foreground">
+                {latestWeight ? `${latestWeight} kg` : "Tap to add"}
+              </p>
+              {latestWeight && weightPercentile !== null && (
+                <p className="text-xs text-muted-foreground mt-1">
+                  {weightPercentile}th percentile
+                </p>
               )}
             </div>
-          )}
+            <div 
+              className="p-4 rounded-2xl bg-purple-50 dark:bg-purple-950/30 cursor-pointer hover:ring-2 hover:ring-purple-300 dark:hover:ring-purple-700 transition-all"
+              onClick={() => setShowForm(true)}
+              data-testid="button-edit-height"
+            >
+              <div className="flex items-center gap-2 mb-1">
+                <Ruler className="h-4 w-4 text-purple-500" />
+                <p className="text-xs text-purple-600 dark:text-purple-400 uppercase tracking-wider font-semibold">Height</p>
+              </div>
+              <p className="text-2xl font-bold text-foreground">
+                {latestHeight ? `${latestHeight} cm` : "Tap to add"}
+              </p>
+              {latestHeight && heightPercentile !== null && (
+                <p className="text-xs text-muted-foreground mt-1">
+                  {heightPercentile}th percentile
+                </p>
+              )}
+            </div>
+          </div>
 
           <div className="space-y-4">
               <div className="flex gap-2">
