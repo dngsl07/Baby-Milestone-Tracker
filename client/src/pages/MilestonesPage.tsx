@@ -52,10 +52,12 @@ export default function MilestonesPage() {
     activeCategory === "All" ? true : m.category === activeCategory
   );
 
-  // Simple relevance logic: "Relevant" if the starting age is close to current age
-  const isRelevant = (ageRange: string) => {
-    const startAge = parseInt(ageRange.split("-")[0]);
-    return Math.abs(startAge - ageMonths) <= 2; 
+  // Current milestone: baby's age falls within the milestone's age range
+  const isCurrent = (ageRange: string) => {
+    const parts = ageRange.split("-");
+    const startAge = parseInt(parts[0]);
+    const endAge = parseInt(parts[1]);
+    return ageMonths >= startAge && ageMonths <= endAge;
   };
 
   // Past milestone: end age is significantly before current age (more than 2 months ago)
@@ -133,7 +135,7 @@ export default function MilestonesPage() {
             <MilestoneCard 
               key={milestone.id} 
               milestone={milestone} 
-              isRelevant={isRelevant(milestone.ageRange)}
+              isRelevant={isCurrent(milestone.ageRange)}
               isPast={isPast(milestone.ageRange)}
               isExpanded={expandedId === milestone.id}
               onToggle={() => handleToggle(milestone.id)}
