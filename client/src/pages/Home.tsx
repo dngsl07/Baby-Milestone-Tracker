@@ -208,7 +208,7 @@ export default function Home() {
           <div className="grid grid-cols-2 gap-4">
             <motion.div 
               whileHover={{ y: -2 }}
-              className="bg-blue-50 dark:bg-blue-950/40 p-5 rounded-3xl shadow-sm border border-blue-100 dark:border-blue-900/50 flex flex-col aspect-square items-center justify-center text-center"
+              className="bg-blue-50 dark:bg-blue-950/40 p-5 rounded-3xl shadow-sm border border-blue-100 dark:border-blue-900/50 flex flex-col items-center justify-center text-center"
               data-testid="card-milk-summary"
             >
               <div className="flex items-center gap-2 mb-4">
@@ -225,7 +225,7 @@ export default function Home() {
 
             <motion.div 
               whileHover={{ y: -2 }}
-              className="bg-purple-50 dark:bg-purple-950/40 p-5 rounded-3xl shadow-sm border border-purple-100 dark:border-purple-900/50 flex flex-col aspect-square items-center justify-center text-center"
+              className="bg-purple-50 dark:bg-purple-950/40 p-5 rounded-3xl shadow-sm border border-purple-100 dark:border-purple-900/50 flex flex-col items-center justify-center text-center"
               data-testid="card-sleep-summary"
             >
               <div className="flex items-center gap-2 mb-4">
