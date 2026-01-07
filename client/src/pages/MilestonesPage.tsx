@@ -48,11 +48,28 @@ export default function MilestonesPage() {
     return endAge < ageMonths;
   };
 
-  // Sort from oldest to youngest (descending by start age)
+  // Sort: current age first, then subsequent ages, then past ages at the bottom
   const sortedMilestones = [...filteredMilestones].sort((a, b) => {
-    const aAge = parseInt(a.ageRange.split("-")[0]);
-    const bAge = parseInt(b.ageRange.split("-")[0]);
-    return bAge - aAge;
+    const aStart = parseInt(a.ageRange.split("-")[0]);
+    const bStart = parseInt(b.ageRange.split("-")[0]);
+    const aEnd = parseInt(a.ageRange.split("-")[1]);
+    const bEnd = parseInt(b.ageRange.split("-")[1]);
+    
+    const aIsCurrent = aStart <= ageMonths && aEnd >= ageMonths;
+    const bIsCurrent = bStart <= ageMonths && bEnd >= ageMonths;
+    const aIsPast = aEnd < ageMonths;
+    const bIsPast = bEnd < ageMonths;
+    
+    // Current age milestones first
+    if (aIsCurrent && !bIsCurrent) return -1;
+    if (bIsCurrent && !aIsCurrent) return 1;
+    
+    // Past milestones last
+    if (aIsPast && !bIsPast) return 1;
+    if (bIsPast && !aIsPast) return -1;
+    
+    // Within same group, sort by start age ascending
+    return aStart - bStart;
   });
 
   return (
