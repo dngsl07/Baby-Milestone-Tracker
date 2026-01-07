@@ -191,54 +191,32 @@ export default function Home() {
           <div className="grid grid-cols-2 gap-4">
             <motion.div 
               whileHover={{ y: -2 }}
-              className="bg-card p-5 rounded-3xl shadow-sm border border-border/50 flex flex-col aspect-square justify-between"
+              className="bg-card p-5 rounded-3xl shadow-sm border border-border/50 flex flex-col aspect-square items-center justify-center text-center"
               data-testid="card-milk-summary"
             >
-              <div className="h-12 w-12 bg-blue-50 dark:bg-blue-950/50 text-blue-500 rounded-2xl flex items-center justify-center">
+              <div className="h-12 w-12 bg-blue-50 dark:bg-blue-950/50 text-blue-500 rounded-2xl flex items-center justify-center mb-3">
                 <Droplets className="h-6 w-6" />
               </div>
-              <div>
-                <p className="text-3xl font-bold text-foreground">
-                  {milkLast24h}
-                  <span className="text-sm font-medium text-muted-foreground ml-1">ml</span>
-                </p>
-                <p className="text-xs text-muted-foreground mt-1">Milk intake</p>
-              </div>
-              <div className={cn(
-                "flex items-center gap-1 text-xs font-medium rounded-full px-2 py-1 w-fit",
-                milkInsight.trend === "up" && "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600",
-                milkInsight.trend === "down" && "bg-amber-50 dark:bg-amber-950/50 text-amber-600",
-                milkInsight.trend === "neutral" && "bg-muted text-muted-foreground"
-              )}>
-                <TrendIcon trend={milkInsight.trend} />
-                <span>{milkInsight.text}</span>
-              </div>
+              <p className="text-4xl font-bold text-foreground">
+                {milkLast24h}
+              </p>
+              <p className="text-sm text-muted-foreground mt-1">ml</p>
+              <p className="text-xs text-muted-foreground mt-2">Milk intake</p>
             </motion.div>
 
             <motion.div 
               whileHover={{ y: -2 }}
-              className="bg-card p-5 rounded-3xl shadow-sm border border-border/50 flex flex-col aspect-square justify-between"
+              className="bg-card p-5 rounded-3xl shadow-sm border border-border/50 flex flex-col aspect-square items-center justify-center text-center"
               data-testid="card-sleep-summary"
             >
-              <div className="h-12 w-12 bg-purple-50 dark:bg-purple-950/50 text-purple-500 rounded-2xl flex items-center justify-center">
+              <div className="h-12 w-12 bg-purple-50 dark:bg-purple-950/50 text-purple-500 rounded-2xl flex items-center justify-center mb-3">
                 <Moon className="h-6 w-6" />
               </div>
-              <div>
-                <p className="text-3xl font-bold text-foreground">
-                  {sleepLast24h.toFixed(1)}
-                  <span className="text-sm font-medium text-muted-foreground ml-1">hrs</span>
-                </p>
-                <p className="text-xs text-muted-foreground mt-1">Sleep</p>
-              </div>
-              <div className={cn(
-                "flex items-center gap-1 text-xs font-medium rounded-full px-2 py-1 w-fit",
-                sleepInsight.trend === "up" && "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600",
-                sleepInsight.trend === "down" && "bg-amber-50 dark:bg-amber-950/50 text-amber-600",
-                sleepInsight.trend === "neutral" && "bg-muted text-muted-foreground"
-              )}>
-                <TrendIcon trend={sleepInsight.trend} />
-                <span>{sleepInsight.text}</span>
-              </div>
+              <p className="text-4xl font-bold text-foreground">
+                {sleepLast24h.toFixed(1)}
+              </p>
+              <p className="text-sm text-muted-foreground mt-1">hrs</p>
+              <p className="text-xs text-muted-foreground mt-2">Sleep</p>
             </motion.div>
           </div>
 

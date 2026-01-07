@@ -22,6 +22,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useState } from "react";
 import { Textarea } from "@/components/ui/textarea";
 import { OtterMascot } from "@/components/OtterMascot";
+import { DateTimeWheelPicker } from "@/components/ScrollWheelPicker";
 
 function formatDuration(startTime: string, endTime: string): string {
   const start = parseISO(startTime);
@@ -207,11 +208,10 @@ export default function LogPage() {
                                 <Clock className="h-4 w-4" /> Feed Time
                               </FormLabel>
                               <FormControl>
-                                <Input 
-                                  type="datetime-local"
-                                  className="rounded-xl bg-muted/30 border-transparent focus:bg-card transition-all"
-                                  {...field}
+                                <DateTimeWheelPicker
                                   value={field.value ?? ""}
+                                  onChange={field.onChange}
+                                  className="bg-muted/30"
                                   data-testid="input-feed-time"
                                 />
                               </FormControl>
@@ -249,51 +249,47 @@ export default function LogPage() {
                   <TabsContent value="sleep">
                     <Form {...sleepForm}>
                       <form onSubmit={sleepForm.handleSubmit(onSleepSubmit)} className="space-y-6 py-4">
-                        <div className="grid grid-cols-2 gap-4">
-                          <FormField
-                            control={sleepForm.control}
-                            name="sleepStart"
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormLabel className="text-muted-foreground flex items-center gap-2">
-                                  <Moon className="h-4 w-4" /> Fell Asleep
-                                </FormLabel>
-                                <FormControl>
-                                  <Input 
-                                    type="datetime-local"
-                                    className="rounded-xl bg-purple-50 dark:bg-purple-950/30 border-transparent focus:bg-card transition-all text-sm"
-                                    {...field}
-                                    value={field.value ?? ""}
-                                    data-testid="input-sleep-start"
-                                  />
-                                </FormControl>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
+                        <FormField
+                          control={sleepForm.control}
+                          name="sleepStart"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-muted-foreground flex items-center gap-2">
+                                <Moon className="h-4 w-4" /> Fell Asleep
+                              </FormLabel>
+                              <FormControl>
+                                <DateTimeWheelPicker
+                                  value={field.value ?? ""}
+                                  onChange={field.onChange}
+                                  className="bg-purple-50 dark:bg-purple-950/30"
+                                  data-testid="input-sleep-start"
+                                />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
 
-                          <FormField
-                            control={sleepForm.control}
-                            name="sleepEnd"
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormLabel className="text-muted-foreground flex items-center gap-2">
-                                  <Clock className="h-4 w-4" /> Woke Up
-                                </FormLabel>
-                                <FormControl>
-                                  <Input 
-                                    type="datetime-local"
-                                    className="rounded-xl bg-purple-50 dark:bg-purple-950/30 border-transparent focus:bg-card transition-all text-sm"
-                                    {...field}
-                                    value={field.value ?? ""}
-                                    data-testid="input-sleep-end"
-                                  />
-                                </FormControl>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
-                        </div>
+                        <FormField
+                          control={sleepForm.control}
+                          name="sleepEnd"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-muted-foreground flex items-center gap-2">
+                                <Clock className="h-4 w-4" /> Woke Up
+                              </FormLabel>
+                              <FormControl>
+                                <DateTimeWheelPicker
+                                  value={field.value ?? ""}
+                                  onChange={field.onChange}
+                                  className="bg-purple-50 dark:bg-purple-950/30"
+                                  data-testid="input-sleep-end"
+                                />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
 
                         <FormField
                           control={sleepForm.control}
