@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import otterImage from "@assets/generated_images/cute_baby_otter_mascot.png";
+import otterImage from "@assets/generated_images/baby_otter_mascot_transparent.png";
 
 interface OtterMascotProps {
   size?: "sm" | "md" | "lg" | "xl";
