@@ -15,7 +15,7 @@ import {
   getWeightPercentile, getHeightPercentile 
 } from "@/lib/who-growth-data";
 import { OtterMascot } from "@/components/OtterMascot";
-import babyBoyAvatar from "@assets/generated_images/baby_boy_profile_avatar.png";
+import babyBoyAvatar from "@assets/generated_images/asian_baby_boy_avatar.png";
 
 export default function ProfilePage() {
   const { profile, growthMeasurements, addGrowthMeasurement, clearData } = useStore();

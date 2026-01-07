@@ -8,7 +8,7 @@ import { milestones } from "@/lib/milestones";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { OtterMascot } from "@/components/OtterMascot";
-import babyBoyAvatar from "@assets/generated_images/baby_boy_profile_avatar.png";
+import babyBoyAvatar from "@assets/generated_images/asian_baby_boy_avatar.png";
 
 export default function Home() {
   const { profile, logs, loading } = useStore();
