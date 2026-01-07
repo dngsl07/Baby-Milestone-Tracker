@@ -114,7 +114,7 @@ export default function ProfilePage() {
         <div className="absolute top-1/3 right-1/4 w-32 h-32 bg-teal-200/25 dark:bg-teal-900/15 rounded-full blur-2xl" />
       </div>
 
-      <div className="bg-secondary/30 pt-12 pb-20 px-6 rounded-b-[3rem] relative z-10">
+      <div className="bg-secondary/30 pt-12 pb-8 px-6 rounded-b-[3rem] relative z-10">
         <div className="flex flex-col items-center">
           <div className="relative">
             <img 
@@ -131,7 +131,7 @@ export default function ProfilePage() {
         </div>
       </div>
 
-      <main className="px-6 -mt-10 space-y-6">
+      <main className="px-6 mt-4 space-y-6 relative z-20">
         <Card className="p-6 rounded-3xl shadow-lg shadow-black/5 border border-border/50 space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="p-4 rounded-2xl bg-muted/30">
