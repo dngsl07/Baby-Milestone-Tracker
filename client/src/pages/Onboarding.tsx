@@ -19,10 +19,6 @@ export default function Onboarding() {
   const { saveProfile } = useStore();
   const [, setLocation] = useLocation();
 
-  const handleLogin = () => {
-    window.location.href = "/api/login";
-  };
-
   const form = useForm<InsertProfile>({
     resolver: zodResolver(insertProfileSchema),
     defaultValues: {
@@ -188,22 +184,6 @@ export default function Onboarding() {
                 Start Journey
               </Button>
 
-              <div className="relative flex items-center justify-center my-2">
-                <div className="absolute inset-0 flex items-center">
-                  <span className="w-full border-t border-border/50" />
-                </div>
-                <span className="relative bg-white/80 px-3 text-sm text-muted-foreground">or</span>
-              </div>
-
-              <Button 
-                type="button"
-                variant="outline"
-                onClick={handleLogin}
-                className="w-full h-12 rounded-xl text-lg font-semibold"
-                data-testid="button-login"
-              >
-                Log In
-              </Button>
             </form>
           </Form>
         </div>
