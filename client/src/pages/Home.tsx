@@ -160,27 +160,24 @@ export default function Home() {
       </div>
 
       <header className="px-6 pt-12 pb-6 bg-gradient-to-b from-secondary/30 to-transparent relative z-10">
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <div className="flex items-center gap-4">
-            <Link href="/profile">
-              <img 
-                src={babyBoyAvatar} 
-                alt={profile.name}
-                className="h-16 w-16 rounded-full shadow-lg border-2 border-white dark:border-card object-cover cursor-pointer hover:scale-105 transition-transform"
-                data-testid="link-profile"
-              />
-            </Link>
-            <div>
-              <h1 className="text-3xl font-display font-bold text-foreground">
-                Hi, {profile.name}
-              </h1>
-              <p className="text-muted-foreground font-medium flex items-center gap-2">
-                <Calendar className="h-4 w-4" />
-                {ageWeeks < 4 ? `${ageWeeks} weeks old` : `${ageMonths} months old`}
-              </p>
-            </div>
+        <div className="flex items-center gap-4 mb-2">
+          <Link href="/profile">
+            <img 
+              src={babyBoyAvatar} 
+              alt={profile.name}
+              className="h-16 w-16 rounded-full shadow-lg border-2 border-white dark:border-card object-cover cursor-pointer hover:scale-105 transition-transform"
+              data-testid="link-profile"
+            />
+          </Link>
+          <div>
+            <h1 className="text-3xl font-display font-bold text-foreground">
+              Hi, {profile.name}
+            </h1>
+            <p className="text-muted-foreground font-medium flex items-center gap-2">
+              <Calendar className="h-4 w-4" />
+              {ageWeeks < 4 ? `${ageWeeks} weeks old` : `${ageMonths} months old`}
+            </p>
           </div>
-          <OtterMascot size="lg" animation="wave" />
         </div>
       </header>
 
