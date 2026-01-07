@@ -260,5 +260,158 @@ export const milestones: MilestoneWithIcon[] = [
         "Don't worry about perfect pronunciation yet."
       ]
     }
+  },
+  // 24-36 Months Milestones
+  {
+    id: "feed-4",
+    category: "Feeding",
+    title: "Weaning from Bottle",
+    ageRange: "24-30 months",
+    icon: CupSoda,
+    description: "Most children are ready to fully transition away from bottles to cups by this age.",
+    transitionGuide: {
+      steps: [
+        "Replace daytime bottles with cups first.",
+        "Offer milk in a fun, special cup.",
+        "Gradually phase out the bedtime bottle last."
+      ],
+      tips: [
+        "Be patient; this can be an emotional transition.",
+        "Celebrate being a 'big kid' who drinks from a cup!"
+      ]
+    }
+  },
+  {
+    id: "feed-5",
+    category: "Feeding",
+    title: "Using Utensils Independently",
+    ageRange: "30-36 months",
+    icon: Utensils,
+    description: "Your child can now use a spoon and fork with increasing accuracy and less mess.",
+    transitionGuide: {
+      steps: [
+        "Provide child-sized utensils that are easy to grip.",
+        "Let them practice with thick foods like yogurt or mashed potatoes.",
+        "Model proper utensil use at family meals."
+      ],
+      tips: [
+        "Some mess is still normal; focus on progress, not perfection.",
+        "Praise their efforts to encourage continued practice."
+      ]
+    }
+  },
+  {
+    id: "sleep-4",
+    category: "Sleep",
+    title: "Transition to Toddler Bed",
+    ageRange: "24-36 months",
+    icon: Moon,
+    description: "When your child starts climbing out of the crib or seems ready, it may be time for a toddler bed.",
+    transitionGuide: {
+      steps: [
+        "Keep the bedtime routine consistent.",
+        "Use a bed rail for safety initially.",
+        "Place the mattress low or on the floor if falls are a concern."
+      ],
+      tips: [
+        "Some children do better with a gradual transition using a mattress on the floor first.",
+        "Expect some testing of boundaries; be patient and consistent."
+      ]
+    }
+  },
+  {
+    id: "sleep-5",
+    category: "Sleep",
+    title: "Dropping the Last Nap",
+    ageRange: "30-36 months",
+    icon: Zap,
+    description: "Some children begin to resist or skip their afternoon nap, showing readiness to transition to quiet time instead.",
+    transitionGuide: {
+      steps: [
+        "Replace naptime with quiet time (books, puzzles) in a calm environment.",
+        "Move bedtime earlier temporarily to prevent overtiredness.",
+        "Watch for signs they still need a nap on busy days."
+      ],
+      tips: [
+        "This transition can take months; some days they may still need to nap.",
+        "Quiet time still provides rest even without sleep."
+      ]
+    }
+  },
+  {
+    id: "motor-5",
+    category: "Motor",
+    title: "Jumping & Balancing",
+    ageRange: "24-30 months",
+    icon: Footprints,
+    description: "Your toddler can now jump with both feet off the ground and is improving their balance.",
+    transitionGuide: {
+      steps: [
+        "Encourage jumping games and dancing.",
+        "Practice walking on low balance beams or lines on the ground.",
+        "Try kicking and throwing balls for coordination."
+      ],
+      tips: [
+        "Active play helps develop gross motor skills naturally.",
+        "Outdoor play provides space for big movements."
+      ]
+    }
+  },
+  {
+    id: "motor-6",
+    category: "Motor",
+    title: "Pedaling & Steering",
+    ageRange: "30-36 months",
+    icon: Target,
+    description: "Many children can now ride a tricycle or balance bike, combining leg and arm coordination.",
+    transitionGuide: {
+      steps: [
+        "Start with a balance bike to develop steering and balance.",
+        "Progress to a tricycle when they show interest.",
+        "Always use a helmet for safety."
+      ],
+      tips: [
+        "Let them go at their own pace; some take longer to master pedaling.",
+        "Flat, safe surfaces are best for practice."
+      ]
+    }
+  },
+  {
+    id: "comm-4",
+    category: "Communication",
+    title: "Simple Sentences",
+    ageRange: "24-30 months",
+    icon: MessageSquare,
+    description: "Your child is now forming 3-4 word sentences and can be understood by familiar adults most of the time.",
+    transitionGuide: {
+      steps: [
+        "Encourage storytelling about their day.",
+        "Ask 'what', 'where', and 'who' questions.",
+        "Read books with more complex stories."
+      ],
+      tips: [
+        "Repeat back what they say correctly without criticizing.",
+        "Their vocabulary is growing rapidly; keep introducing new words."
+      ]
+    }
+  },
+  {
+    id: "comm-5",
+    category: "Communication",
+    title: "Conversations & Questions",
+    ageRange: "30-36 months",
+    icon: MessageSquare,
+    description: "Your child can now have simple back-and-forth conversations and loves asking 'why' questions.",
+    transitionGuide: {
+      steps: [
+        "Engage in their questions; it builds curiosity and language.",
+        "Practice turn-taking in conversations.",
+        "Introduce concepts like colors, numbers, and shapes through play."
+      ],
+      tips: [
+        "The 'why' phase can be exhausting but is a sign of healthy development!",
+        "Strangers should be able to understand most of what they say now."
+      ]
+    }
   }
 ];
