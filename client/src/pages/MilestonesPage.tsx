@@ -6,8 +6,15 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { differenceInMonths, parseISO } from "date-fns";
 import { OtterMascot } from "@/components/OtterMascot";
+import { LayoutGrid, Droplets, Moon, Activity, MessageCircle } from "lucide-react";
 
-const CATEGORIES = ["All", "Feeding", "Sleep", "Motor", "Communication"];
+const CATEGORIES = [
+  { name: "All", icon: LayoutGrid },
+  { name: "Feeding", icon: Droplets },
+  { name: "Sleep", icon: Moon },
+  { name: "Motor", icon: Activity },
+  { name: "Communication", icon: MessageCircle },
+];
 
 export default function MilestonesPage() {
   const { profile } = useStore();
@@ -47,20 +54,24 @@ export default function MilestonesPage() {
         </div>
         
         <div className="flex space-x-2 overflow-x-auto pb-2 scrollbar-hide">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={cn(
-                "px-5 py-2.5 rounded-full text-sm font-medium transition-all whitespace-nowrap",
-                activeCategory === cat
-                  ? "bg-primary text-primary-foreground shadow-md shadow-primary/25"
-                  : "bg-white text-muted-foreground border border-border/50 hover:bg-secondary/20"
-              )}
-            >
-              {cat}
-            </button>
-          ))}
+          {CATEGORIES.map((cat) => {
+            const Icon = cat.icon;
+            return (
+              <button
+                key={cat.name}
+                onClick={() => setActiveCategory(cat.name)}
+                className={cn(
+                  "px-4 py-2.5 rounded-full text-sm font-medium transition-all whitespace-nowrap flex items-center gap-2",
+                  activeCategory === cat.name
+                    ? "bg-primary text-primary-foreground shadow-md shadow-primary/25"
+                    : "bg-white dark:bg-card text-muted-foreground border border-border/50 hover:bg-secondary/20"
+                )}
+              >
+                <Icon className="h-4 w-4" />
+                {cat.name}
+              </button>
+            );
+          })}
         </div>
       </header>
 

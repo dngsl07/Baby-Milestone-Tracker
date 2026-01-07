@@ -2,7 +2,7 @@ import { useStore } from "@/hooks/use-store";
 import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowRight, Droplets, Moon, Activity, Calendar, Smile, TrendingUp, TrendingDown, Minus } from "lucide-react";
-import { differenceInMonths, differenceInWeeks, parseISO, subHours, subDays, isAfter } from "date-fns";
+import { differenceInMonths, differenceInWeeks, parseISO, subHours, subDays, isAfter, startOfDay, isToday } from "date-fns";
 import { Navigation } from "@/components/Navigation";
 import { milestones } from "@/lib/milestones";
 import { Button } from "@/components/ui/button";
@@ -25,8 +25,8 @@ export default function Home() {
   const ageWeeks = differenceInWeeks(new Date(), birthDate);
 
   const now = new Date();
-  const past24h = subHours(now, 24);
-  const past48h = subHours(now, 48);
+  const todayStart = startOfDay(now);
+  const yesterdayStart = startOfDay(subDays(now, 1));
 
   function getLogTime(log: typeof logs[0]): Date {
     if (log.type === "milk" && log.feedTime) return parseISO(log.feedTime);
@@ -34,25 +34,25 @@ export default function Home() {
     return parseISO(log.timestamp);
   }
 
-  const last24hLogs = logs.filter(log => isAfter(getLogTime(log), past24h));
-  const prev24hLogs = logs.filter(log => {
+  const todayLogs = logs.filter(log => isToday(getLogTime(log)));
+  const yesterdayLogs = logs.filter(log => {
     const t = getLogTime(log);
-    return isAfter(t, past48h) && !isAfter(t, past24h);
+    return isAfter(t, yesterdayStart) && !isAfter(t, todayStart);
   });
 
-  const milkLast24h = last24hLogs
+  const milkToday = todayLogs
     .filter(log => log.type === "milk" || !log.type)
     .reduce((sum, log) => sum + Number(log.amountMl ?? 0), 0);
   
-  const milkPrev24h = prev24hLogs
+  const milkYesterday = yesterdayLogs
     .filter(log => log.type === "milk" || !log.type)
     .reduce((sum, log) => sum + Number(log.amountMl ?? 0), 0);
 
-  const sleepLast24h = last24hLogs
+  const sleepToday = todayLogs
     .filter(log => log.type === "sleep")
     .reduce((sum, log) => sum + parseFloat(log.sleepHours || "0"), 0);
   
-  const sleepPrev24h = prev24hLogs
+  const sleepYesterday = yesterdayLogs
     .filter(log => log.type === "sleep")
     .reduce((sum, log) => sum + parseFloat(log.sleepHours || "0"), 0);
 
@@ -68,17 +68,17 @@ export default function Home() {
     .reduce((sum, log) => sum + Number(parseFloat(log.sleepHours || "0") || 0), 0) / 7;
 
   function getMilkInsight(): { text: string; trend: "up" | "down" | "neutral" } {
-    if (isNaN(milkLast24h) || isNaN(milkPrev24h)) {
+    if (isNaN(milkToday) || isNaN(milkYesterday)) {
       return { text: "Start logging to see trends", trend: "neutral" };
     }
-    if (milkLast24h === 0 && milkPrev24h === 0) {
+    if (milkToday === 0 && milkYesterday === 0) {
       return { text: "Start logging to see trends", trend: "neutral" };
     }
-    if (milkPrev24h === 0) {
+    if (milkYesterday === 0) {
       return { text: "First day of tracking!", trend: "neutral" };
     }
-    const diff = milkLast24h - milkPrev24h;
-    const pct = Math.round((diff / milkPrev24h) * 100);
+    const diff = milkToday - milkYesterday;
+    const pct = Math.round((diff / milkYesterday) * 100);
     if (isNaN(pct) || Math.abs(pct) < 10) {
       return { text: "Consistent with yesterday", trend: "neutral" };
     }
@@ -89,16 +89,16 @@ export default function Home() {
   }
 
   function getSleepInsight(): { text: string; trend: "up" | "down" | "neutral" } {
-    if (isNaN(sleepLast24h) || isNaN(sleepPrev24h)) {
+    if (isNaN(sleepToday) || isNaN(sleepYesterday)) {
       return { text: "Start logging to see trends", trend: "neutral" };
     }
-    if (sleepLast24h === 0 && sleepPrev24h === 0) {
+    if (sleepToday === 0 && sleepYesterday === 0) {
       return { text: "Start logging to see trends", trend: "neutral" };
     }
-    if (sleepPrev24h === 0) {
+    if (sleepYesterday === 0) {
       return { text: "First day of tracking!", trend: "neutral" };
     }
-    const diff = sleepLast24h - sleepPrev24h;
+    const diff = sleepToday - sleepYesterday;
     if (isNaN(diff)) {
       return { text: "Similar to yesterday", trend: "neutral" };
     }
@@ -195,7 +195,7 @@ export default function Home() {
 
         <section>
           <div className="flex items-center justify-between gap-2 mb-4">
-            <h2 className="text-lg font-bold text-foreground">Past 24 Hours</h2>
+            <h2 className="text-lg font-bold text-foreground">Today</h2>
             <Link href="/log">
               <span className="text-sm font-medium text-primary cursor-pointer hover:underline" data-testid="link-view-log">View Log</span>
             </Link>
@@ -214,7 +214,7 @@ export default function Home() {
                 <p className="text-sm font-bold text-foreground">Milk Intake</p>
               </div>
               <p className="text-5xl font-bold text-foreground">
-                {milkLast24h}
+                {milkToday}
                 <span className="text-xl font-medium text-muted-foreground ml-1">ml</span>
               </p>
             </motion.div>
@@ -231,7 +231,7 @@ export default function Home() {
                 <p className="text-sm font-bold text-foreground">Sleep</p>
               </div>
               <p className="text-5xl font-bold text-foreground">
-                {sleepLast24h.toFixed(1)}
+                {sleepToday.toFixed(1)}
                 <span className="text-xl font-medium text-muted-foreground ml-1">hrs</span>
               </p>
             </motion.div>
