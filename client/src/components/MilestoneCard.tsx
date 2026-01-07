@@ -33,8 +33,13 @@ export function MilestoneCard({ milestone, isRelevant, isPast = false, isExpande
       animate={{ opacity: isPast ? 0.5 : 1, y: 0 }}
       className={cn(
         "rounded-3xl border transition-all duration-300 overflow-hidden",
-        expanded ? "bg-white dark:bg-card shadow-lg ring-1 ring-primary/10" : "bg-white/50 dark:bg-card/50 hover:bg-white dark:hover:bg-card shadow-sm border-transparent hover:border-border/50",
-        isRelevant && !expanded && "border-primary/20 bg-primary/5"
+        expanded 
+          ? isRelevant 
+            ? "bg-emerald-50 dark:bg-emerald-950/30 shadow-lg ring-1 ring-emerald-300/50 dark:ring-emerald-700/30" 
+            : "bg-white dark:bg-card shadow-lg ring-1 ring-primary/10" 
+          : isRelevant 
+            ? "bg-emerald-50/80 dark:bg-emerald-950/20 border-emerald-200/60 dark:border-emerald-800/40 shadow-sm" 
+            : "bg-white/50 dark:bg-card/50 hover:bg-white dark:hover:bg-card shadow-sm border-transparent hover:border-border/50"
       )}
     >
       <div 
@@ -50,7 +55,7 @@ export function MilestoneCard({ milestone, isRelevant, isPast = false, isExpande
               <div className="flex items-center space-x-2">
                 <h3 className="font-display font-bold text-lg text-foreground">{milestone.title}</h3>
                 {isRelevant && (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300">
                     Current
                   </span>
                 )}
