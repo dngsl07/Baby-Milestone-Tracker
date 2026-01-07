@@ -255,11 +255,11 @@ export default function Home() {
 
           <div className="grid gap-4">
             {[
-              { m: sleepMilestone, icon: Moon, color: "bg-purple-50 dark:bg-purple-950/50 text-purple-500", label: "Sleep" },
-              { m: motorMilestone, icon: Activity, color: "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-500", label: "Motor" },
-              { m: commMilestone, icon: Smile, color: "bg-pink-50 dark:bg-pink-950/50 text-pink-500", label: "Communication" }
-            ].map(({ m, icon: Icon, color, label }) => m && (
-              <Link key={m.id} href="/milestones">
+              { m: sleepMilestone, icon: Moon, color: "bg-purple-50 dark:bg-purple-950/50 text-purple-500", label: "Sleep", category: "Sleep" },
+              { m: motorMilestone, icon: Activity, color: "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-500", label: "Motor", category: "Motor" },
+              { m: commMilestone, icon: Smile, color: "bg-pink-50 dark:bg-pink-950/50 text-pink-500", label: "Communication", category: "Communication" }
+            ].map(({ m, icon: Icon, color, label, category }) => m && (
+              <Link key={m.id} href={`/milestones?category=${category}`}>
                 <div className="bg-card p-5 rounded-3xl border border-border/50 cursor-pointer hover:shadow-md transition-all flex items-center gap-4 group" data-testid={`card-milestone-${label.toLowerCase()}`}>
                   <div className={cn("h-12 w-12 rounded-2xl flex items-center justify-center flex-shrink-0", color)}>
                     <Icon className="h-6 w-6" />

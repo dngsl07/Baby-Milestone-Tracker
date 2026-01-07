@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { differenceInMonths, parseISO } from "date-fns";
 import { OtterMascot } from "@/components/OtterMascot";
 import { LayoutGrid, Droplets, Moon, Activity, MessageCircle } from "lucide-react";
+import { useSearch } from "wouter";
 
 const CATEGORIES = [
   { name: "All", icon: LayoutGrid },
@@ -18,11 +19,24 @@ const CATEGORIES = [
 
 export default function MilestonesPage() {
   const { profile } = useStore();
+  const searchString = useSearch();
+  const urlParams = new URLSearchParams(searchString);
+  const categoryFromUrl = urlParams.get("category");
+  
   const [activeCategory, setActiveCategory] = useState(() => {
+    if (categoryFromUrl && CATEGORIES.some(c => c.name === categoryFromUrl)) {
+      return categoryFromUrl;
+    }
     const saved = localStorage.getItem("milestonesCategory");
     return saved || "All";
   });
   const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (categoryFromUrl && CATEGORIES.some(c => c.name === categoryFromUrl)) {
+      setActiveCategory(categoryFromUrl);
+    }
+  }, [categoryFromUrl]);
 
   useEffect(() => {
     localStorage.setItem("milestonesCategory", activeCategory);
