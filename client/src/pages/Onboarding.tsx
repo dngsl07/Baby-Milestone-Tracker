@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertProfileSchema, type InsertProfile } from "@shared/schema";
@@ -18,6 +19,18 @@ import { OtterMascot } from "@/components/OtterMascot";
 export default function Onboarding() {
   const { saveProfile } = useStore();
   const [, setLocation] = useLocation();
+  const [hasExistingProfile, setHasExistingProfile] = useState(false);
+
+  useEffect(() => {
+    const storedProfile = localStorage.getItem("baby_steps_profile");
+    if (storedProfile) {
+      setHasExistingProfile(true);
+    }
+  }, []);
+
+  const handleLogin = () => {
+    setLocation("/");
+  };
 
   const form = useForm<InsertProfile>({
     resolver: zodResolver(insertProfileSchema),
@@ -179,9 +192,22 @@ export default function Onboarding() {
               <Button 
                 type="submit" 
                 className="w-full h-12 rounded-xl text-lg font-semibold shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-all"
+                data-testid="button-start-journey"
               >
                 Start Journey
               </Button>
+
+              {hasExistingProfile && (
+                <Button 
+                  type="button"
+                  variant="outline"
+                  onClick={handleLogin}
+                  className="w-full h-12 rounded-xl text-lg font-semibold"
+                  data-testid="button-login"
+                >
+                  Continue with Existing Profile
+                </Button>
+              )}
             </form>
           </Form>
         </div>
