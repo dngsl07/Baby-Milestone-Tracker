@@ -72,31 +72,36 @@ export default function ProfilePage() {
 
   const hasRealData = growthMeasurements.length > 0;
 
-  const chartData = whoData.map(d => {
-    const measurement = growthMeasurements.find(m => {
-      const mAge = differenceInMonths(parseISO(m.date), parseISO(profile.birthDate));
-      return Math.abs(mAge - d.age) < 0.5;
+  const minAge = Math.max(0, ageMonths - 6);
+  const maxAge = Math.min(24, ageMonths + 6);
+
+  const chartData = whoData
+    .filter(d => d.age >= minAge && d.age <= maxAge)
+    .map(d => {
+      const measurement = growthMeasurements.find(m => {
+        const mAge = differenceInMonths(parseISO(m.date), parseISO(profile.birthDate));
+        return Math.abs(mAge - d.age) < 0.5;
+      });
+      
+      let actualValue = chartType === "weight" 
+        ? (measurement?.weightKg ? parseFloat(measurement.weightKg) : null)
+        : (measurement?.heightCm ? parseFloat(measurement.heightCm) : null);
+      
+      if (!hasRealData && d.age <= Math.min(ageMonths + 1, 24)) {
+        const variation = Math.sin(d.age * 0.5) * 0.3;
+        actualValue = d.p50 + (d.p85 - d.p50) * (0.3 + variation * 0.2);
+      }
+      
+      return {
+        age: d.age,
+        p3: d.p3,
+        p15: d.p15,
+        p50: d.p50,
+        p85: d.p85,
+        p97: d.p97,
+        actual: actualValue,
+      };
     });
-    
-    let actualValue = chartType === "weight" 
-      ? (measurement?.weightKg ? parseFloat(measurement.weightKg) : null)
-      : (measurement?.heightCm ? parseFloat(measurement.heightCm) : null);
-    
-    if (!hasRealData && d.age <= Math.min(ageMonths + 1, 24)) {
-      const variation = Math.sin(d.age * 0.5) * 0.3;
-      actualValue = d.p50 + (d.p85 - d.p50) * (0.3 + variation * 0.2);
-    }
-    
-    return {
-      age: d.age,
-      p3: d.p3,
-      p15: d.p15,
-      p50: d.p50,
-      p85: d.p85,
-      p97: d.p97,
-      actual: actualValue,
-    };
-  });
 
   return (
     <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20 w-full overflow-x-hidden relative">
