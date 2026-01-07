@@ -6,8 +6,9 @@ import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { differenceInMonths, parseISO } from "date-fns";
 import { OtterMascot } from "@/components/OtterMascot";
-import { LayoutGrid, Droplets, Moon, Activity, MessageCircle } from "lucide-react";
+import { LayoutGrid, Droplets, Moon, Activity, MessageCircle, HelpCircle, ExternalLink } from "lucide-react";
 import { useSearch } from "wouter";
+import { getConcernsByMilestoneId, citations } from "@/lib/milestone-concerns";
 
 const CATEGORIES = [
   { name: "All", icon: LayoutGrid },
@@ -141,6 +142,87 @@ export default function MilestonesPage() {
               onToggle={() => handleToggle(milestone.id)}
             />
           ))}
+        </div>
+
+        {/* Common Concerns Section - Always visible */}
+        <div className="bg-white dark:bg-card rounded-3xl border border-border/50 p-6 space-y-4">
+          <h3 className="font-display font-bold text-lg text-foreground flex items-center gap-2">
+            <HelpCircle className="h-5 w-5 text-muted-foreground" />
+            Common Concerns
+          </h3>
+          
+          {expandedId ? (
+            (() => {
+              const selectedMilestone = milestones.find(m => m.id === expandedId);
+              const concerns = selectedMilestone ? getConcernsByMilestoneId(selectedMilestone.id) : [];
+              
+              if (concerns.length === 0) {
+                return (
+                  <p className="text-sm text-muted-foreground py-4 text-center">
+                    No specific concerns for "{selectedMilestone?.title}". Every child develops at their own pace!
+                  </p>
+                );
+              }
+              
+              return (
+                <div className="space-y-4">
+                  <p className="text-sm text-muted-foreground">
+                    Common concerns for <span className="font-medium text-foreground">{selectedMilestone?.title}</span>:
+                  </p>
+                  {concerns.map((concern) => {
+                    const relevantCitations = concern.citationIds.map(id => citations[id]).filter(Boolean);
+                    return (
+                      <div key={concern.id} className="bg-muted/30 rounded-xl p-4 space-y-3">
+                        <h5 className="font-medium text-foreground">{concern.title}</h5>
+                        <p className="text-sm text-muted-foreground">{concern.summary}</p>
+                        <div className="space-y-2">
+                          <p className="text-xs font-medium text-foreground/70">Evidence-Based Solutions:</p>
+                          <ul className="space-y-1.5">
+                            {concern.solutions.map((solution, idx) => (
+                              <li key={idx} className="flex items-start gap-2 text-sm text-foreground/80">
+                                <span className="flex-shrink-0 w-4 h-4 rounded-full bg-primary/10 text-primary text-xs flex items-center justify-center font-medium mt-0.5">
+                                  {idx + 1}
+                                </span>
+                                <span>{solution}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        {relevantCitations.length > 0 && (
+                          <div className="pt-2 border-t border-border/30">
+                            <p className="text-xs text-muted-foreground mb-1">Sources:</p>
+                            <ul className="space-y-1">
+                              {relevantCitations.map((citation, idx) => (
+                                <li key={citation.id} className="text-xs text-muted-foreground">
+                                  <a 
+                                    href={citation.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hover:text-primary transition-colors inline-flex items-start gap-1"
+                                    data-testid={`link-citation-${citation.id}`}
+                                  >
+                                    <span className="font-medium">[{idx + 1}]</span>
+                                    <span className="line-clamp-1">
+                                      {citation.authors} ({citation.year}). <em>{citation.source}</em>
+                                    </span>
+                                    <ExternalLink className="h-3 w-3 flex-shrink-0 mt-0.5" />
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })()
+          ) : (
+            <p className="text-sm text-muted-foreground py-4 text-center">
+              Select a milestone above to see related common concerns and evidence-based solutions.
+            </p>
+          )}
         </div>
 
         <div className="p-8 text-center text-muted-foreground/60 text-sm">
