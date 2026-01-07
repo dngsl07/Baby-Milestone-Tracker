@@ -161,8 +161,15 @@ export default function Home() {
 
       <header className="px-6 pt-12 pb-6 bg-gradient-to-b from-secondary/30 to-transparent relative z-10">
         <div className="flex items-center justify-between gap-2 mb-2">
-          <div className="flex items-center gap-3">
-            <OtterMascot size="lg" animation="wave" />
+          <div className="flex items-center gap-4">
+            <Link href="/profile">
+              <img 
+                src={babyBoyAvatar} 
+                alt={profile.name}
+                className="h-16 w-16 rounded-full shadow-lg border-2 border-white dark:border-card object-cover cursor-pointer hover:scale-105 transition-transform"
+                data-testid="link-profile"
+              />
+            </Link>
             <div>
               <h1 className="text-3xl font-display font-bold text-foreground">
                 Hi, {profile.name}
@@ -173,14 +180,7 @@ export default function Home() {
               </p>
             </div>
           </div>
-          <Link href="/profile">
-            <img 
-              src={babyBoyAvatar} 
-              alt={profile.name}
-              className="h-10 w-10 rounded-full shadow-sm border object-cover cursor-pointer hover:scale-105 transition-transform"
-              data-testid="link-profile"
-            />
-          </Link>
+          <OtterMascot size="lg" animation="wave" />
         </div>
       </header>
 
