@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Trash2, Plus, Clock, Droplets, Moon } from "lucide-react";
-import { format, parseISO, differenceInMinutes } from "date-fns";
+import { format, parseISO, differenceInMinutes, isToday, isYesterday, startOfDay } from "date-fns";
 import { IntakeChart } from "@/components/IntakeChart";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -108,6 +108,38 @@ export default function LogPage() {
 
   const milkLogs = logs.filter(log => log.type === "milk" || !log.type);
   const sleepLogs = logs.filter(log => log.type === "sleep");
+
+  const getLogDate = (log: typeof logs[0]): Date => {
+    if (log.type === "sleep" && log.sleepEnd) return parseISO(log.sleepEnd);
+    if (log.type === "milk" && log.feedTime) return parseISO(log.feedTime);
+    return parseISO(log.timestamp);
+  };
+
+  const groupLogsByDay = (logsToGroup: typeof logs) => {
+    const groups: { [key: string]: typeof logs } = {};
+    
+    logsToGroup.forEach(log => {
+      const logDate = getLogDate(log);
+      const dayKey = startOfDay(logDate).toISOString();
+      if (!groups[dayKey]) groups[dayKey] = [];
+      groups[dayKey].push(log);
+    });
+
+    return Object.entries(groups)
+      .sort(([a], [b]) => new Date(b).getTime() - new Date(a).getTime())
+      .map(([dateKey, dayLogs]) => ({
+        date: new Date(dateKey),
+        logs: dayLogs
+      }));
+  };
+
+  const getDayLabel = (date: Date): string => {
+    if (isToday(date)) return "Today";
+    if (isYesterday(date)) return "Yesterday";
+    return format(date, "EEEE, MMM d");
+  };
+
+  const groupedLogs = groupLogsByDay(logs);
 
   return (
     <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20 w-full overflow-x-hidden">
@@ -321,70 +353,77 @@ export default function LogPage() {
             </Dialog>
           </div>
 
-          <div className="space-y-4">
-            <AnimatePresence>
-              {logs.length === 0 ? (
-                <p className="text-center text-muted-foreground py-10">No logs yet. Tap + to start!</p>
-              ) : (
-                logs.map((log) => (
-                  <motion.div
-                    key={log.id}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="group flex items-center justify-between bg-card p-4 rounded-2xl border border-border/40 shadow-sm hover:shadow-md transition-all"
-                    data-testid={`log-entry-${log.id}`}
-                  >
-                    <div className="flex items-center gap-4">
-                      <div className={`h-12 w-12 rounded-xl flex items-center justify-center ${
-                        log.type === "sleep" ? "bg-purple-50 dark:bg-purple-950/50 text-purple-500" : "bg-blue-50 dark:bg-blue-950/50 text-blue-500"
-                      }`}>
-                        {log.type === "sleep" ? <Moon className="h-5 w-5" /> : <Droplets className="h-5 w-5" />}
-                      </div>
-                      <div>
-                        <p className="font-bold text-foreground">
-                          {log.type === "sleep" 
-                            ? (log.sleepStart && log.sleepEnd 
-                                ? formatDuration(log.sleepStart, log.sleepEnd)
-                                : `${log.sleepHours || 0} hours`)
-                            : `${log.amountMl} ml`
-                          }
-                        </p>
-                        <div className="flex items-center text-xs text-muted-foreground gap-2">
-                          <Clock className="h-3 w-3" />
-                          {log.type === "sleep" && log.sleepStart && log.sleepEnd ? (
-                            <span>
-                              {format(parseISO(log.sleepStart), "h:mm a")} - {format(parseISO(log.sleepEnd), "h:mm a")} · {format(parseISO(log.sleepEnd), "EEE, MMM d, yyyy")}
-                            </span>
-                          ) : log.type === "milk" && log.feedTime ? (
-                            <span>{format(parseISO(log.feedTime), "h:mm a · EEE, MMM d, yyyy")}</span>
-                          ) : (
-                            <span>{format(parseISO(log.timestamp), "h:mm a · EEE, MMM d, yyyy")}</span>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-center gap-2">
-                      {log.note && (
-                        <span className="text-xs bg-muted px-2 py-1 rounded-md text-muted-foreground max-w-[80px] truncate hidden sm:block">
-                          {log.note}
-                        </span>
-                      )}
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-destructive"
-                        onClick={() => deleteLog(log.id)}
-                        data-testid={`button-delete-log-${log.id}`}
+          <div className="space-y-6">
+            {logs.length === 0 ? (
+              <p className="text-center text-muted-foreground py-10">No logs yet. Tap + to start!</p>
+            ) : (
+              groupedLogs.map((group) => (
+                <div key={group.date.toISOString()} className="space-y-3">
+                  <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wide sticky top-0 bg-background py-2">
+                    {getDayLabel(group.date)}
+                  </h3>
+                  <AnimatePresence>
+                    {group.logs.map((log) => (
+                      <motion.div
+                        key={log.id}
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="group flex items-center justify-between bg-card p-4 rounded-2xl border border-border/40 shadow-sm hover:shadow-md transition-all"
+                        data-testid={`log-entry-${log.id}`}
                       >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </motion.div>
-                ))
-              )}
-            </AnimatePresence>
+                        <div className="flex items-center gap-4">
+                          <div className={`h-12 w-12 rounded-xl flex items-center justify-center ${
+                            log.type === "sleep" ? "bg-purple-50 dark:bg-purple-950/50 text-purple-500" : "bg-blue-50 dark:bg-blue-950/50 text-blue-500"
+                          }`}>
+                            {log.type === "sleep" ? <Moon className="h-5 w-5" /> : <Droplets className="h-5 w-5" />}
+                          </div>
+                          <div>
+                            <p className="font-bold text-foreground">
+                              {log.type === "sleep" 
+                                ? (log.sleepStart && log.sleepEnd 
+                                    ? formatDuration(log.sleepStart, log.sleepEnd)
+                                    : `${log.sleepHours || 0} hours`)
+                                : `${log.amountMl} ml`
+                              }
+                            </p>
+                            <div className="flex items-center text-xs text-muted-foreground gap-2">
+                              <Clock className="h-3 w-3" />
+                              {log.type === "sleep" && log.sleepStart && log.sleepEnd ? (
+                                <span>
+                                  {format(parseISO(log.sleepStart), "h:mm a")} - {format(parseISO(log.sleepEnd), "h:mm a")}
+                                </span>
+                              ) : log.type === "milk" && log.feedTime ? (
+                                <span>{format(parseISO(log.feedTime), "h:mm a")}</span>
+                              ) : (
+                                <span>{format(parseISO(log.timestamp), "h:mm a")}</span>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div className="flex items-center gap-2">
+                          {log.note && (
+                            <span className="text-xs bg-muted px-2 py-1 rounded-md text-muted-foreground max-w-[80px] truncate hidden sm:block">
+                              {log.note}
+                            </span>
+                          )}
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-destructive"
+                            onClick={() => deleteLog(log.id)}
+                            data-testid={`button-delete-log-${log.id}`}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
+                </div>
+              ))
+            )}
           </div>
         </section>
       </main>
