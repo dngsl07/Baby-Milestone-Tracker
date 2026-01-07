@@ -289,20 +289,20 @@ export default function ProfilePage() {
                         let babyPercentile = null;
                         
                         if (actualValue !== null && actualValue !== undefined) {
-                          if (actualValue >= data.p97) babyPercentile = 97;
-                          else if (actualValue >= data.p85) babyPercentile = 85 + Math.round((actualValue - data.p85) / (data.p97 - data.p85) * 12);
+                          if (actualValue >= data.p97) babyPercentile = 99;
+                          else if (actualValue >= data.p85) babyPercentile = 85 + Math.round((actualValue - data.p85) / (data.p97 - data.p85) * 14);
                           else if (actualValue >= data.p50) babyPercentile = 50 + Math.round((actualValue - data.p50) / (data.p85 - data.p50) * 35);
                           else if (actualValue >= data.p15) babyPercentile = 15 + Math.round((actualValue - data.p15) / (data.p50 - data.p15) * 35);
-                          else if (actualValue >= data.p3) babyPercentile = 3 + Math.round((actualValue - data.p3) / (data.p15 - data.p3) * 12);
-                          else babyPercentile = 3;
+                          else if (actualValue >= data.p3) babyPercentile = 1 + Math.round((actualValue - data.p3) / (data.p15 - data.p3) * 14);
+                          else babyPercentile = 1;
                         }
                         
                         return (
                           <div className="bg-card border border-border rounded-lg p-3 shadow-lg text-xs space-y-1">
                             <p className="font-bold text-foreground mb-2">Age: {label} months</p>
-                            <p className="text-muted-foreground">97th percentile: <span className="font-medium text-foreground">{data.p97?.toFixed(1)} {unit}</span></p>
+                            <p className="text-muted-foreground">99th percentile: <span className="font-medium text-foreground">{data.p97?.toFixed(1)} {unit}</span></p>
                             <p className="text-muted-foreground">50th percentile: <span className="font-medium text-foreground">{data.p50?.toFixed(1)} {unit}</span></p>
-                            <p className="text-muted-foreground">3rd percentile: <span className="font-medium text-foreground">{data.p3?.toFixed(1)} {unit}</span></p>
+                            <p className="text-muted-foreground">1st percentile: <span className="font-medium text-foreground">{data.p3?.toFixed(1)} {unit}</span></p>
                             {actualValue !== null && actualValue !== undefined && (
                               <p className="text-emerald-600 dark:text-emerald-400 font-bold pt-1 border-t border-border mt-1">
                                 {profile?.name}: {actualValue?.toFixed(1)} {unit} ({babyPercentile}th percentile)
@@ -341,7 +341,7 @@ export default function ProfilePage() {
                 </ResponsiveContainer>
               </div>
               <p className="text-xs text-muted-foreground text-center">
-                WHO Growth Standards • Dashed lines show 3rd and 97th percentiles
+                WHO Growth Standards • Dashed lines show 1st and 99th percentiles
               </p>
           </div>
 
