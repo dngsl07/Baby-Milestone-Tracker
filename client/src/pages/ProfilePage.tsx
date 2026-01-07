@@ -116,23 +116,22 @@ export default function ProfilePage() {
 
       <div className="bg-gradient-to-b from-secondary/40 to-background pt-12 pb-8 px-6 relative z-10">
         <div className="flex flex-col items-center">
-          <div className="relative">
-            <img 
-              src={babyBoyAvatar} 
-              alt={profile.name}
-              className="h-24 w-24 rounded-full shadow-lg object-cover mb-4 border-4 border-white dark:border-card"
-            />
-            <div className="absolute -bottom-1 -right-3">
-              <OtterMascot size="md" animation="float" />
-            </div>
-          </div>
+          <img 
+            src={babyBoyAvatar} 
+            alt={profile.name}
+            className="h-24 w-24 rounded-full shadow-lg object-cover mb-4 border-4 border-white dark:border-card"
+          />
           <h1 className="text-3xl font-display font-bold text-foreground">{profile.name}</h1>
           <p className="text-muted-foreground font-medium mt-1">{daysOld} days of joy</p>
         </div>
       </div>
 
       <main className="px-6 mt-4 space-y-6 relative z-20">
-        <Card className="p-6 rounded-3xl shadow-lg shadow-black/5 border border-border/50 space-y-4">
+        <div className="relative">
+          <div className="absolute -top-6 -right-2 z-10">
+            <OtterMascot size="lg" animation="peek" />
+          </div>
+          <Card className="p-6 rounded-3xl shadow-lg shadow-black/5 border border-border/50 space-y-4 relative">
           <div className="grid grid-cols-2 gap-4">
             <div className="p-4 rounded-2xl bg-muted/30">
               <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold mb-1">Birthday</p>
@@ -144,6 +143,7 @@ export default function ProfilePage() {
             </div>
           </div>
         </Card>
+        </div>
 
         <Card className="p-6 rounded-3xl shadow-lg shadow-black/5 border border-border/50 space-y-4">
           <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
