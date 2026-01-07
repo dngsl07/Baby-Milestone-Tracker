@@ -8,10 +8,10 @@ interface OtterMascotProps {
 }
 
 const sizeClasses = {
-  sm: "h-8 w-8",
-  md: "h-10 w-10",
-  lg: "h-14 w-14",
-  xl: "h-24 w-24",
+  sm: "h-10 w-10",
+  md: "h-12 w-12",
+  lg: "h-16 w-16",
+  xl: "h-28 w-28",
 };
 
 const animations = {
