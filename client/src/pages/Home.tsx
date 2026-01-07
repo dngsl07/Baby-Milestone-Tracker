@@ -246,7 +246,7 @@ export default function Home() {
 
         <section className="space-y-6">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-lg font-bold text-foreground">Development Snapshots</h2>
+            <h2 className="text-lg font-bold text-foreground">Development Milestones</h2>
             <Link href="/milestones">
               <span className="text-sm font-medium text-primary cursor-pointer hover:underline" data-testid="link-see-all-milestones">See All</span>
             </Link>
