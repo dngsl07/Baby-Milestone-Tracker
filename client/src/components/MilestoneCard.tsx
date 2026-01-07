@@ -27,12 +27,11 @@ export function MilestoneCard({ milestone, isRelevant, isPast = false }: Milesto
     <motion.div
       layout
       initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
+      animate={{ opacity: isPast ? 0.5 : 1, y: 0 }}
       className={cn(
         "rounded-3xl border transition-all duration-300 overflow-hidden",
         expanded ? "bg-white dark:bg-card shadow-lg ring-1 ring-primary/10" : "bg-white/50 dark:bg-card/50 hover:bg-white dark:hover:bg-card shadow-sm border-transparent hover:border-border/50",
-        isRelevant && !expanded && "border-primary/20 bg-primary/5",
-        isPast && "opacity-50"
+        isRelevant && !expanded && "border-primary/20 bg-primary/5"
       )}
     >
       <div 
