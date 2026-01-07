@@ -139,30 +139,39 @@ export function DateTimeWheelPicker({ value, onChange, className }: DateTimeWhee
   };
 
   return (
-    <div className={cn("bg-card rounded-2xl p-4", className)}>
-      <div className="flex gap-2">
-        <ScrollColumn
-          items={months}
-          value={currentMonth}
-          onChange={(v) => updateDateTime("month", v as number)}
-        />
-        <ScrollColumn
-          items={days}
-          value={currentDay}
-          onChange={(v) => updateDateTime("day", v as number)}
-        />
-        <div className="flex items-center text-muted-foreground font-bold">:</div>
-        <ScrollColumn
-          items={hours}
-          value={currentHour}
-          onChange={(v) => updateDateTime("hour", v as number)}
-        />
-        <div className="flex items-center text-muted-foreground font-bold">:</div>
-        <ScrollColumn
-          items={minutes}
-          value={currentMinute}
-          onChange={(v) => updateDateTime("minute", v as number)}
-        />
+    <div className={cn("rounded-2xl p-4", className)}>
+      <div className="flex gap-3">
+        <div className="flex-1 bg-secondary/50 dark:bg-secondary/30 rounded-xl p-2">
+          <p className="text-[10px] font-bold text-muted-foreground text-center uppercase tracking-wide mb-1">Date</p>
+          <div className="flex gap-1">
+            <ScrollColumn
+              items={months}
+              value={currentMonth}
+              onChange={(v) => updateDateTime("month", v as number)}
+            />
+            <ScrollColumn
+              items={days}
+              value={currentDay}
+              onChange={(v) => updateDateTime("day", v as number)}
+            />
+          </div>
+        </div>
+        <div className="flex-1 bg-secondary/50 dark:bg-secondary/30 rounded-xl p-2">
+          <p className="text-[10px] font-bold text-muted-foreground text-center uppercase tracking-wide mb-1">Time</p>
+          <div className="flex gap-1 items-center">
+            <ScrollColumn
+              items={hours}
+              value={currentHour}
+              onChange={(v) => updateDateTime("hour", v as number)}
+            />
+            <div className="flex items-center text-muted-foreground font-bold text-lg">:</div>
+            <ScrollColumn
+              items={minutes}
+              value={currentMinute}
+              onChange={(v) => updateDateTime("minute", v as number)}
+            />
+          </div>
+        </div>
       </div>
     </div>
   );
