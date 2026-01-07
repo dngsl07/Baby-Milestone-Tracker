@@ -22,10 +22,15 @@ export default function MilestonesPage() {
     const saved = localStorage.getItem("milestonesCategory");
     return saved || "All";
   });
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   useEffect(() => {
     localStorage.setItem("milestonesCategory", activeCategory);
   }, [activeCategory]);
+
+  const handleToggle = (id: string) => {
+    setExpandedId(prev => prev === id ? null : id);
+  };
 
   const ageMonths = profile ? differenceInMonths(new Date(), parseISO(profile.birthDate)) : 0;
 
@@ -116,6 +121,8 @@ export default function MilestonesPage() {
               milestone={milestone} 
               isRelevant={isRelevant(milestone.ageRange)}
               isPast={isPast(milestone.ageRange)}
+              isExpanded={expandedId === milestone.id}
+              onToggle={() => handleToggle(milestone.id)}
             />
           ))}
         </div>

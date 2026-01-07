@@ -1,5 +1,4 @@
 import { Milestone } from "@shared/schema";
-import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, CheckCircle2, HelpCircle, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -17,10 +16,12 @@ interface MilestoneCardProps {
   milestone: MilestoneWithIcon;
   isRelevant: boolean;
   isPast?: boolean;
+  isExpanded?: boolean;
+  onToggle?: () => void;
 }
 
-export function MilestoneCard({ milestone, isRelevant, isPast = false }: MilestoneCardProps) {
-  const [expanded, setExpanded] = useState(false);
+export function MilestoneCard({ milestone, isRelevant, isPast = false, isExpanded, onToggle }: MilestoneCardProps) {
+  const expanded = isExpanded ?? false;
   const Icon = milestone.icon;
   const colorClass = CategoryColors[milestone.category as keyof typeof CategoryColors];
   const relatedConcerns = getConcernsByMilestoneId(milestone.id);
@@ -37,7 +38,7 @@ export function MilestoneCard({ milestone, isRelevant, isPast = false }: Milesto
       )}
     >
       <div 
-        onClick={() => setExpanded(!expanded)}
+        onClick={onToggle}
         className="p-5 cursor-pointer select-none"
       >
         <div className="flex items-start justify-between">
