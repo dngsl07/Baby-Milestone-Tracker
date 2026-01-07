@@ -39,6 +39,12 @@ export default function MilestonesPage() {
     return Math.abs(startAge - ageMonths) <= 2; 
   };
 
+  // Past milestone: end age is less than current age
+  const isPast = (ageRange: string) => {
+    const endAge = parseInt(ageRange.split("-")[1]);
+    return endAge < ageMonths;
+  };
+
   // Relevance sorting + Ascending age sorting
   const sortedMilestones = [...filteredMilestones].sort((a, b) => {
     // 1. Relevance sorting (Priority)
@@ -88,7 +94,8 @@ export default function MilestonesPage() {
             <MilestoneCard 
               key={milestone.id} 
               milestone={milestone} 
-              isRelevant={isRelevant(milestone.ageRange)} 
+              isRelevant={isRelevant(milestone.ageRange)}
+              isPast={isPast(milestone.ageRange)}
             />
           ))}
         </div>

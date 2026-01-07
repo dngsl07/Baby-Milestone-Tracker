@@ -15,9 +15,10 @@ const CategoryColors = {
 interface MilestoneCardProps {
   milestone: MilestoneWithIcon;
   isRelevant: boolean;
+  isPast?: boolean;
 }
 
-export function MilestoneCard({ milestone, isRelevant }: MilestoneCardProps) {
+export function MilestoneCard({ milestone, isRelevant, isPast = false }: MilestoneCardProps) {
   const [expanded, setExpanded] = useState(false);
   const Icon = milestone.icon;
   const colorClass = CategoryColors[milestone.category as keyof typeof CategoryColors];
@@ -29,8 +30,9 @@ export function MilestoneCard({ milestone, isRelevant }: MilestoneCardProps) {
       animate={{ opacity: 1, y: 0 }}
       className={cn(
         "rounded-3xl border transition-all duration-300 overflow-hidden",
-        expanded ? "bg-white shadow-lg ring-1 ring-primary/10" : "bg-white/50 hover:bg-white shadow-sm border-transparent hover:border-border/50",
-        isRelevant && !expanded && "border-primary/20 bg-primary/5"
+        expanded ? "bg-white dark:bg-card shadow-lg ring-1 ring-primary/10" : "bg-white/50 dark:bg-card/50 hover:bg-white dark:hover:bg-card shadow-sm border-transparent hover:border-border/50",
+        isRelevant && !expanded && "border-primary/20 bg-primary/5",
+        isPast && "opacity-50"
       )}
     >
       <div 
