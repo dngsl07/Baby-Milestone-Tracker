@@ -213,9 +213,9 @@ export default function Home() {
                 </div>
                 <p className="text-sm font-bold text-foreground">Milk Intake</p>
               </div>
-              <p className="text-5xl font-bold text-foreground">
+              <p className="text-6xl font-bold text-foreground">
                 {milkToday}
-                <span className="text-xl font-medium text-muted-foreground ml-1">ml</span>
+                <span className="text-2xl font-medium text-muted-foreground ml-1">ml</span>
               </p>
             </motion.div>
 
@@ -230,9 +230,9 @@ export default function Home() {
                 </div>
                 <p className="text-sm font-bold text-foreground">Sleep</p>
               </div>
-              <p className="text-5xl font-bold text-foreground">
+              <p className="text-6xl font-bold text-foreground">
                 {sleepToday.toFixed(1)}
-                <span className="text-xl font-medium text-muted-foreground ml-1">hrs</span>
+                <span className="text-2xl font-medium text-muted-foreground ml-1">hrs</span>
               </p>
             </motion.div>
           </div>
