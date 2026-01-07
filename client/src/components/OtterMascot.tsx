@@ -86,7 +86,8 @@ export function OtterMascot({
     <motion.img
       src={otterImage}
       alt="Otter mascot"
-      className={`object-contain mix-blend-multiply dark:mix-blend-screen dark:invert ${sizeClasses[size]} ${className}`}
+      className={`object-contain ${sizeClasses[size]} ${className}`}
+      style={{ border: 'none', outline: 'none' }}
       animate={animationConfig.animate}
       transition={animationConfig.transition}
       whileHover={{ scale: 1.1 }}
