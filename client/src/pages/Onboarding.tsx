@@ -20,7 +20,7 @@ export default function Onboarding() {
   const [, setLocation] = useLocation();
 
   const handleLogin = () => {
-    setLocation("/");
+    window.location.href = "/api/login";
   };
 
   const form = useForm<InsertProfile>({
