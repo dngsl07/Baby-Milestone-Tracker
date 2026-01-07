@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertProfileSchema, type InsertProfile } from "@shared/schema";
@@ -19,14 +18,6 @@ import { OtterMascot } from "@/components/OtterMascot";
 export default function Onboarding() {
   const { saveProfile } = useStore();
   const [, setLocation] = useLocation();
-  const [hasExistingProfile, setHasExistingProfile] = useState(false);
-
-  useEffect(() => {
-    const storedProfile = localStorage.getItem("baby_steps_profile");
-    if (storedProfile) {
-      setHasExistingProfile(true);
-    }
-  }, []);
 
   const handleLogin = () => {
     setLocation("/");
@@ -197,17 +188,22 @@ export default function Onboarding() {
                 Start Journey
               </Button>
 
-              {hasExistingProfile && (
-                <Button 
-                  type="button"
-                  variant="outline"
-                  onClick={handleLogin}
-                  className="w-full h-12 rounded-xl text-lg font-semibold"
-                  data-testid="button-login"
-                >
-                  Continue with Existing Profile
-                </Button>
-              )}
+              <div className="relative flex items-center justify-center my-2">
+                <div className="absolute inset-0 flex items-center">
+                  <span className="w-full border-t border-border/50" />
+                </div>
+                <span className="relative bg-white/80 px-3 text-sm text-muted-foreground">or</span>
+              </div>
+
+              <Button 
+                type="button"
+                variant="outline"
+                onClick={handleLogin}
+                className="w-full h-12 rounded-xl text-lg font-semibold"
+                data-testid="button-login"
+              >
+                Log In
+              </Button>
             </form>
           </Form>
         </div>
