@@ -114,7 +114,7 @@ export default function ProfilePage() {
         <div className="absolute top-1/3 right-1/4 w-32 h-32 bg-teal-200/25 dark:bg-teal-900/15 rounded-full blur-2xl" />
       </div>
 
-      <div className="bg-secondary/30 pt-12 pb-8 px-6 rounded-b-[3rem] relative z-10">
+      <div className="bg-gradient-to-b from-secondary/40 to-background pt-12 pb-8 px-6 relative z-10">
         <div className="flex flex-col items-center">
           <div className="relative">
             <img 
