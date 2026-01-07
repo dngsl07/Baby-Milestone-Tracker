@@ -241,20 +241,18 @@ export default function Home() {
             </motion.div>
           </div>
 
-          <div className="mt-4 p-4 bg-amber-50/80 dark:bg-amber-950/30 rounded-2xl border border-amber-200/50 dark:border-amber-800/30" data-testid="card-recommended-metrics">
-            <div className="flex items-center gap-2 mb-3">
-              <Target className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-              <p className="text-sm font-bold text-amber-800 dark:text-amber-200">Daily Goals (for {ageMonths}mo)</p>
+          <div className="mt-4 p-3 bg-amber-50/80 dark:bg-amber-950/30 rounded-2xl border border-amber-200/50 dark:border-amber-800/30" data-testid="card-recommended-metrics">
+            <div className="flex items-center gap-2 mb-2">
+              <Target className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+              <p className="text-xs font-bold text-amber-800 dark:text-amber-200">Daily Goals ({ageMonths}mo)</p>
             </div>
-            <div className="grid grid-cols-2 gap-4 text-sm">
-              <div className="flex items-center gap-2">
-                <Droplets className="h-4 w-4 text-blue-500" />
-                <span className="text-muted-foreground">Milk:</span>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+              <div className="flex items-center gap-1.5">
+                <Droplets className="h-3.5 w-3.5 text-blue-500" />
                 <span className="font-semibold text-foreground">{recommendedMetrics.milkMlPerDay.min}-{recommendedMetrics.milkMlPerDay.max} ml</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Moon className="h-4 w-4 text-purple-500" />
-                <span className="text-muted-foreground">Sleep:</span>
+              <div className="flex items-center gap-1.5">
+                <Moon className="h-3.5 w-3.5 text-purple-500" />
                 <span className="font-semibold text-foreground">{recommendedMetrics.sleepHoursPerDay.min}-{recommendedMetrics.sleepHoursPerDay.max} hrs</span>
               </div>
             </div>
