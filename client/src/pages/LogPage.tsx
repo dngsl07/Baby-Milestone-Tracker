@@ -6,8 +6,9 @@ import { insertLogSchema, type InsertLog } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Trash2, Plus, Clock, Droplets, Moon } from "lucide-react";
-import { format, parseISO, differenceInMinutes, isToday, isYesterday, startOfDay } from "date-fns";
+import { Trash2, Plus, Clock, Droplets, Moon, Target } from "lucide-react";
+import { format, parseISO, differenceInMinutes, differenceInMonths, isToday, isYesterday, startOfDay } from "date-fns";
+import { getRecommendedMetrics } from "@/lib/recommended-metrics";
 import { IntakeChart } from "@/components/IntakeChart";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -167,12 +168,30 @@ export default function LogPage() {
           <h2 className="text-sm font-bold text-muted-foreground uppercase tracking-wide mb-6">Last 7 Days</h2>
           <IntakeChart logs={logs} />
           
-          <div className="mt-6 p-4 bg-secondary/30 rounded-2xl text-sm text-muted-foreground">
-            <p>
-              <span className="font-bold text-secondary-foreground">Insight: </span> 
-              Track daily milk intake and sleep patterns to spot trends over time.
-            </p>
-          </div>
+          {profile && (() => {
+            const ageMonths = differenceInMonths(new Date(), parseISO(profile.birthDate));
+            const recommendedMetrics = getRecommendedMetrics(ageMonths);
+            return (
+              <div className="mt-6 p-4 bg-amber-50/80 dark:bg-amber-950/30 rounded-2xl border border-amber-200/50 dark:border-amber-800/30" data-testid="card-recommended-metrics-log">
+                <div className="flex items-center gap-2 mb-3">
+                  <Target className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                  <p className="text-sm font-bold text-amber-800 dark:text-amber-200">Daily Goals (for {ageMonths}mo)</p>
+                </div>
+                <div className="grid grid-cols-2 gap-4 text-sm">
+                  <div className="flex items-center gap-2">
+                    <Droplets className="h-4 w-4 text-blue-500" />
+                    <span className="text-muted-foreground">Milk:</span>
+                    <span className="font-semibold text-foreground">{recommendedMetrics.milkMlPerDay.min}-{recommendedMetrics.milkMlPerDay.max} ml</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Moon className="h-4 w-4 text-purple-500" />
+                    <span className="text-muted-foreground">Sleep:</span>
+                    <span className="font-semibold text-foreground">{recommendedMetrics.sleepHoursPerDay.min}-{recommendedMetrics.sleepHoursPerDay.max} hrs</span>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
         </section>
 
         <section>

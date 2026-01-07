@@ -1,13 +1,14 @@
 import { useStore } from "@/hooks/use-store";
 import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowRight, Droplets, Moon, Activity, Calendar, Smile, TrendingUp, TrendingDown, Minus } from "lucide-react";
+import { ArrowRight, Droplets, Moon, Activity, Calendar, Smile, TrendingUp, TrendingDown, Minus, Target } from "lucide-react";
 import { differenceInMonths, differenceInWeeks, parseISO, subHours, subDays, isAfter, startOfDay, isToday } from "date-fns";
 import { Navigation } from "@/components/Navigation";
 import { milestones } from "@/lib/milestones";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { OtterMascot } from "@/components/OtterMascot";
+import { getRecommendedMetrics } from "@/lib/recommended-metrics";
 import babyBoyAvatar from "@assets/generated_images/flat_asian_baby_icon.png";
 
 export default function Home() {
@@ -142,6 +143,8 @@ export default function Home() {
   const motorMilestone = getMilestoneForAge("Motor");
   const commMilestone = getMilestoneForAge("Communication");
 
+  const recommendedMetrics = getRecommendedMetrics(ageMonths);
+
   const TrendIcon = ({ trend }: { trend: "up" | "down" | "neutral" }) => {
     if (trend === "up") return <TrendingUp className="h-3 w-3" />;
     if (trend === "down") return <TrendingDown className="h-3 w-3" />;
@@ -236,6 +239,25 @@ export default function Home() {
                 <span className="text-2xl font-medium text-purple-600/70 dark:text-purple-300/70 ml-1">hrs</span>
               </p>
             </motion.div>
+          </div>
+
+          <div className="mt-4 p-4 bg-amber-50/80 dark:bg-amber-950/30 rounded-2xl border border-amber-200/50 dark:border-amber-800/30" data-testid="card-recommended-metrics">
+            <div className="flex items-center gap-2 mb-3">
+              <Target className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+              <p className="text-sm font-bold text-amber-800 dark:text-amber-200">Daily Goals (for {ageMonths}mo)</p>
+            </div>
+            <div className="grid grid-cols-2 gap-4 text-sm">
+              <div className="flex items-center gap-2">
+                <Droplets className="h-4 w-4 text-blue-500" />
+                <span className="text-muted-foreground">Milk:</span>
+                <span className="font-semibold text-foreground">{recommendedMetrics.milkMlPerDay.min}-{recommendedMetrics.milkMlPerDay.max} ml</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Moon className="h-4 w-4 text-purple-500" />
+                <span className="text-muted-foreground">Sleep:</span>
+                <span className="font-semibold text-foreground">{recommendedMetrics.sleepHoursPerDay.min}-{recommendedMetrics.sleepHoursPerDay.max} hrs</span>
+              </div>
+            </div>
           </div>
 
           <Link href="/log">
