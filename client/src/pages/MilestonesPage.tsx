@@ -60,10 +60,10 @@ export default function MilestonesPage() {
     return ageMonths >= startAge && ageMonths <= endAge;
   };
 
-  // Past milestone: end age is significantly before current age (more than 2 months ago)
+  // Past milestone: end age is significantly before current age (more than 6 months ago)
   const isPast = (ageRange: string) => {
     const endAge = parseInt(ageRange.split("-")[1]);
-    return endAge < ageMonths - 2;
+    return endAge < ageMonths - 6;
   };
 
   // Sort: current age first, then subsequent ages, then past ages at the bottom
