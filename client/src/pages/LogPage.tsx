@@ -155,9 +155,6 @@ export default function LogPage() {
 
       <header className="px-6 py-8 relative z-10">
         <div className="flex items-center gap-3">
-          <div className="h-12 w-12 rounded-full bg-secondary/50 flex items-center justify-center">
-            <OtterMascot size="sm" animation="float" />
-          </div>
           <div>
             <h1 className="text-3xl font-display font-bold text-foreground">Daily Log</h1>
             <p className="text-muted-foreground mt-1">Track {profile?.name}'s feeding and sleep</p>
@@ -166,7 +163,11 @@ export default function LogPage() {
       </header>
 
       <main className="px-6 space-y-8 relative z-10">
-        <section className="bg-card p-6 rounded-3xl border border-border/50 shadow-sm">
+        <div className="relative">
+          <div className="absolute -top-6 -right-2 z-10">
+            <OtterMascot size="lg" animation="peek" />
+          </div>
+          <section className="bg-card p-6 rounded-3xl border border-border/50 shadow-sm relative">
           <h2 className="text-sm font-bold text-muted-foreground uppercase tracking-wide mb-6">Last 7 Days</h2>
           <IntakeChart logs={logs} />
           
@@ -193,6 +194,7 @@ export default function LogPage() {
             );
           })()}
         </section>
+        </div>
 
         <section>
           <div className="flex items-center justify-between gap-2 mb-4">

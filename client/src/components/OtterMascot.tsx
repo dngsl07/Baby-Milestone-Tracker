@@ -83,19 +83,17 @@ export function OtterMascot({
   const animationConfig = animations[animation];
   
   return (
-    <motion.div
-      className={`${sizeClasses[size]} ${className}`}
+    <motion.img
+      src={otterImage}
+      alt="Otter mascot"
+      className={`object-contain ${sizeClasses[size]} ${className}`}
       style={{ 
-        backgroundImage: `url(${otterImage})`,
-        backgroundSize: 'contain',
-        backgroundRepeat: 'no-repeat',
-        backgroundPosition: 'center',
-        mixBlendMode: 'multiply',
+        filter: 'drop-shadow(0 0 0 transparent)',
+        mixBlendMode: 'darken',
       }}
       animate={animationConfig.animate}
       transition={animationConfig.transition}
       whileHover={{ scale: 1.1 }}
-      aria-label="Otter mascot"
     />
   );
 }
