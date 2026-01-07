@@ -145,9 +145,9 @@ export default function MilestonesPage() {
         </div>
 
         {/* Common Concerns Section - Always visible */}
-        <div className="bg-white dark:bg-card rounded-3xl border border-border/50 p-6 space-y-4">
+        <div className="bg-amber-50/80 dark:bg-amber-950/20 rounded-3xl border border-amber-200/60 dark:border-amber-800/40 p-6 space-y-4">
           <h3 className="font-display font-bold text-lg text-foreground flex items-center gap-2">
-            <HelpCircle className="h-5 w-5 text-muted-foreground" />
+            <HelpCircle className="h-5 w-5 text-amber-600 dark:text-amber-400" />
             Common Concerns
           </h3>
           
