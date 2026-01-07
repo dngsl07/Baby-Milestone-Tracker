@@ -70,8 +70,17 @@ export default function MilestonesPage() {
   });
 
   return (
-    <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20 w-full overflow-x-hidden">
-      <header className="px-6 py-8 sticky top-0 bg-background/80 backdrop-blur-lg z-10">
+    <div className="min-h-screen bg-background pb-24 md:pb-0 md:pl-20 w-full overflow-x-hidden relative">
+      {/* Decorative background blobs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div className="absolute -top-20 -right-20 w-72 h-72 bg-pink-200/30 dark:bg-pink-900/20 rounded-full blur-3xl" />
+        <div className="absolute top-40 -left-32 w-64 h-64 bg-blue-200/30 dark:bg-blue-900/20 rounded-full blur-3xl" />
+        <div className="absolute top-[60%] right-10 w-48 h-48 bg-yellow-200/30 dark:bg-yellow-900/20 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 left-20 w-56 h-56 bg-purple-200/20 dark:bg-purple-900/15 rounded-full blur-3xl" />
+        <div className="absolute top-1/3 right-1/4 w-32 h-32 bg-teal-200/25 dark:bg-teal-900/15 rounded-full blur-2xl" />
+      </div>
+
+      <header className="px-6 py-8 sticky top-0 bg-background/80 backdrop-blur-lg z-20">
         <div className="flex items-center gap-3 mb-6">
           <OtterMascot size="md" animation="wiggle" />
           <h1 className="text-3xl font-display font-bold text-foreground">Milestones</h1>
@@ -99,7 +108,7 @@ export default function MilestonesPage() {
         </div>
       </header>
 
-      <main className="px-6 space-y-6">
+      <main className="px-6 space-y-6 relative z-10">
         <div className="space-y-4">
           {sortedMilestones.map((milestone) => (
             <MilestoneCard 
