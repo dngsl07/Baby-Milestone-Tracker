@@ -204,35 +204,35 @@ export default function Home() {
           <div className="grid grid-cols-2 gap-4">
             <motion.div 
               whileHover={{ y: -2 }}
-              className="bg-card p-5 rounded-3xl shadow-sm border border-border/50 flex flex-col aspect-square items-center justify-center text-center"
+              className="bg-blue-50 dark:bg-blue-950/40 p-5 rounded-3xl shadow-sm border border-blue-100 dark:border-blue-900/50 flex flex-col aspect-square items-center justify-center text-center"
               data-testid="card-milk-summary"
             >
-              <div className="flex items-center gap-2 mb-3">
-                <div className="h-8 w-8 bg-blue-50 dark:bg-blue-950/50 text-blue-500 rounded-xl flex items-center justify-center">
-                  <Droplets className="h-4 w-4" />
+              <div className="flex items-center gap-2 mb-4">
+                <div className="h-10 w-10 bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center">
+                  <Droplets className="h-5 w-5" />
                 </div>
-                <p className="text-sm font-bold text-foreground">Milk Intake</p>
+                <p className="text-lg font-bold text-blue-900 dark:text-blue-100">Milk Intake</p>
               </div>
-              <p className="text-6xl font-bold text-foreground">
+              <p className="text-6xl font-bold text-blue-900 dark:text-blue-100">
                 {milkToday}
-                <span className="text-2xl font-medium text-muted-foreground ml-1">ml</span>
+                <span className="text-2xl font-medium text-blue-600/70 dark:text-blue-300/70 ml-1">ml</span>
               </p>
             </motion.div>
 
             <motion.div 
               whileHover={{ y: -2 }}
-              className="bg-card p-5 rounded-3xl shadow-sm border border-border/50 flex flex-col aspect-square items-center justify-center text-center"
+              className="bg-purple-50 dark:bg-purple-950/40 p-5 rounded-3xl shadow-sm border border-purple-100 dark:border-purple-900/50 flex flex-col aspect-square items-center justify-center text-center"
               data-testid="card-sleep-summary"
             >
-              <div className="flex items-center gap-2 mb-3">
-                <div className="h-8 w-8 bg-purple-50 dark:bg-purple-950/50 text-purple-500 rounded-xl flex items-center justify-center">
-                  <Moon className="h-4 w-4" />
+              <div className="flex items-center gap-2 mb-4">
+                <div className="h-10 w-10 bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400 rounded-xl flex items-center justify-center">
+                  <Moon className="h-5 w-5" />
                 </div>
-                <p className="text-sm font-bold text-foreground">Sleep</p>
+                <p className="text-lg font-bold text-purple-900 dark:text-purple-100">Sleep</p>
               </div>
-              <p className="text-6xl font-bold text-foreground">
+              <p className="text-6xl font-bold text-purple-900 dark:text-purple-100">
                 {sleepToday.toFixed(1)}
-                <span className="text-2xl font-medium text-muted-foreground ml-1">hrs</span>
+                <span className="text-2xl font-medium text-purple-600/70 dark:text-purple-300/70 ml-1">hrs</span>
               </p>
             </motion.div>
           </div>
