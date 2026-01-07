@@ -2,8 +2,6 @@ import { pgTable, text, serial, integer, boolean, timestamp, jsonb } from "drizz
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export * from "./models/auth";
-
 // We'll define schemas for Zod validation, even if we use LocalStorage.
 // These mimic what a DB table would look like.
 

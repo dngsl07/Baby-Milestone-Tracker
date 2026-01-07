@@ -179,11 +179,9 @@ export default function Onboarding() {
               <Button 
                 type="submit" 
                 className="w-full h-12 rounded-xl text-lg font-semibold shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-all"
-                data-testid="button-start-journey"
               >
                 Start Journey
               </Button>
-
             </form>
           </Form>
         </div>
