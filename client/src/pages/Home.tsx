@@ -8,6 +8,7 @@ import { milestones } from "@/lib/milestones";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { OtterMascot } from "@/components/OtterMascot";
+import babyBoyAvatar from "@assets/generated_images/baby_boy_profile_avatar.png";
 
 export default function Home() {
   const { profile, logs, loading } = useStore();
@@ -173,9 +174,12 @@ export default function Home() {
             </div>
           </div>
           <Link href="/profile">
-            <div className="h-10 w-10 bg-white rounded-full shadow-sm border flex items-center justify-center text-lg font-bold text-primary cursor-pointer hover:scale-105 transition-transform" data-testid="link-profile">
-              {profile.name[0]}
-            </div>
+            <img 
+              src={babyBoyAvatar} 
+              alt={profile.name}
+              className="h-10 w-10 rounded-full shadow-sm border object-cover cursor-pointer hover:scale-105 transition-transform"
+              data-testid="link-profile"
+            />
           </Link>
         </div>
       </header>
