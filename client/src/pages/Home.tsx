@@ -207,14 +207,16 @@ export default function Home() {
               className="bg-card p-5 rounded-3xl shadow-sm border border-border/50 flex flex-col aspect-square items-center justify-center text-center"
               data-testid="card-milk-summary"
             >
-              <div className="h-12 w-12 bg-blue-50 dark:bg-blue-950/50 text-blue-500 rounded-2xl flex items-center justify-center mb-3">
-                <Droplets className="h-6 w-6" />
+              <div className="flex items-center gap-2 mb-3">
+                <div className="h-8 w-8 bg-blue-50 dark:bg-blue-950/50 text-blue-500 rounded-xl flex items-center justify-center">
+                  <Droplets className="h-4 w-4" />
+                </div>
+                <p className="text-sm font-bold text-foreground">Milk Intake</p>
               </div>
-              <p className="text-4xl font-bold text-foreground">
+              <p className="text-5xl font-bold text-foreground">
                 {milkLast24h}
+                <span className="text-xl font-medium text-muted-foreground ml-1">ml</span>
               </p>
-              <p className="text-sm text-muted-foreground mt-1">ml</p>
-              <p className="text-xs text-muted-foreground mt-2">Milk intake</p>
             </motion.div>
 
             <motion.div 
@@ -222,14 +224,16 @@ export default function Home() {
               className="bg-card p-5 rounded-3xl shadow-sm border border-border/50 flex flex-col aspect-square items-center justify-center text-center"
               data-testid="card-sleep-summary"
             >
-              <div className="h-12 w-12 bg-purple-50 dark:bg-purple-950/50 text-purple-500 rounded-2xl flex items-center justify-center mb-3">
-                <Moon className="h-6 w-6" />
+              <div className="flex items-center gap-2 mb-3">
+                <div className="h-8 w-8 bg-purple-50 dark:bg-purple-950/50 text-purple-500 rounded-xl flex items-center justify-center">
+                  <Moon className="h-4 w-4" />
+                </div>
+                <p className="text-sm font-bold text-foreground">Sleep</p>
               </div>
-              <p className="text-4xl font-bold text-foreground">
+              <p className="text-5xl font-bold text-foreground">
                 {sleepLast24h.toFixed(1)}
+                <span className="text-xl font-medium text-muted-foreground ml-1">hrs</span>
               </p>
-              <p className="text-sm text-muted-foreground mt-1">hrs</p>
-              <p className="text-xs text-muted-foreground mt-2">Sleep</p>
             </motion.div>
           </div>
 
