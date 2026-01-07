@@ -146,6 +146,26 @@ export const milestones: MilestoneWithIcon[] = [
       ]
     }
   },
+  // Added 9-12 Months Milestones
+  {
+    id: "feed-2b",
+    category: "Feeding",
+    title: "Finger Foods & Self-Feeding",
+    ageRange: "9-12 months",
+    icon: Utensils,
+    description: "Your baby is developing the pincer grasp and can start picking up small pieces of soft food to feed themselves.",
+    transitionGuide: {
+      steps: [
+        "Offer soft, small pieces of food they can pick up.",
+        "Include a variety of textures to explore.",
+        "Let them practice with a spoon even if messy."
+      ],
+      tips: [
+        "Gagging is different from choking and helps them learn.",
+        "Always supervise mealtimes closely."
+      ]
+    }
+  },
   // Added 12-24 Months Milestones
   {
     id: "feed-3",
@@ -163,6 +183,44 @@ export const milestones: MilestoneWithIcon[] = [
       tips: [
         "Avoid small, hard foods that are choking hazards.",
         "It's normal for appetite to fluctuate at this age."
+      ]
+    }
+  },
+  {
+    id: "feed-3b",
+    category: "Feeding",
+    title: "Drinking from Open Cup",
+    ageRange: "16-18 months",
+    icon: CupSoda,
+    description: "Your toddler is ready to start practicing with an open cup, building oral motor skills and independence.",
+    transitionGuide: {
+      steps: [
+        "Start with small amounts of water in a small cup.",
+        "Hold the cup with them initially to guide the tilt.",
+        "Practice during bath time to reduce mess stress."
+      ],
+      tips: [
+        "Spills are part of learning; use a splash mat.",
+        "Straw cups are a good intermediate step if needed."
+      ]
+    }
+  },
+  {
+    id: "feed-3c",
+    category: "Feeding",
+    title: "Growing Food Independence",
+    ageRange: "18-24 months",
+    icon: Utensils,
+    description: "Your toddler wants to do everything themselves! This includes feeding, which can be messy but important for development.",
+    transitionGuide: {
+      steps: [
+        "Let them use their own utensils even if slower.",
+        "Offer foods that are easy to scoop or stab.",
+        "Keep portions small and offer seconds if wanted."
+      ],
+      tips: [
+        "Picky eating often peaks around this age; stay patient.",
+        "Division of responsibility: you decide what, they decide how much."
       ]
     }
   },

@@ -146,7 +146,7 @@ export const concerns: MilestoneConcern[] = [
   {
     id: "feeding-3",
     category: "Feeding",
-    milestoneIds: ["feed-2"],
+    milestoneIds: ["feed-2", "feed-3b"],
     title: "My baby won't drink from a cup",
     summary: "Transitioning from bottle to cup can be challenging. Some babies take longer to accept new drinking methods.",
     solutions: [
@@ -155,6 +155,32 @@ export const concerns: MilestoneConcern[] = [
       "Let baby play with an empty cup to get familiar with it first"
     ],
     citationIds: ["fewtrell2017"]
+  },
+  {
+    id: "feeding-6",
+    category: "Feeding",
+    milestoneIds: ["feed-2b"],
+    title: "My baby gags on finger foods",
+    summary: "Gagging is a normal protective reflex that helps babies learn to manage food textures. It's different from choking.",
+    solutions: [
+      "Start with soft, dissolvable foods like puffs or well-cooked vegetables",
+      "Keep pieces small and appropriately sized for their development",
+      "Stay calm when gagging occurs - your reaction affects theirs"
+    ],
+    citationIds: ["fewtrell2017", "daniels2015"]
+  },
+  {
+    id: "feeding-7",
+    category: "Feeding",
+    milestoneIds: ["feed-3c"],
+    title: "My toddler only wants to eat the same foods",
+    summary: "Food jags (eating only specific foods) are very common in toddlers and usually temporary.",
+    solutions: [
+      "Continue offering variety without pressure to eat",
+      "Serve preferred foods alongside new options",
+      "Involve them in food preparation to increase interest"
+    ],
+    citationIds: ["bergmeier2014", "daniels2015"]
   },
   {
     id: "feeding-4",
