@@ -10,6 +10,7 @@ export interface Citation {
 export interface MilestoneConcern {
   id: string;
   category: "Feeding" | "Sleep" | "Motor" | "Communication";
+  milestoneIds: string[];
   title: string;
   summary: string;
   solutions: string[];
@@ -119,6 +120,7 @@ export const concerns: MilestoneConcern[] = [
   {
     id: "feeding-1",
     category: "Feeding",
+    milestoneIds: ["feed-1", "feed-3"],
     title: "My baby seems like a picky eater",
     summary: "Many parents worry when their baby refuses new foods or only accepts certain textures. This is very common and usually temporary.",
     solutions: [
@@ -131,6 +133,7 @@ export const concerns: MilestoneConcern[] = [
   {
     id: "feeding-2",
     category: "Feeding",
+    milestoneIds: ["feed-1"],
     title: "When should I introduce solid foods?",
     summary: "There's often confusion about the right time to start complementary foods and which foods to introduce first.",
     solutions: [
@@ -141,8 +144,48 @@ export const concerns: MilestoneConcern[] = [
     citationIds: ["fewtrell2017"]
   },
   {
+    id: "feeding-3",
+    category: "Feeding",
+    milestoneIds: ["feed-2"],
+    title: "My baby won't drink from a cup",
+    summary: "Transitioning from bottle to cup can be challenging. Some babies take longer to accept new drinking methods.",
+    solutions: [
+      "Try different cup styles - some babies prefer straw cups, others prefer open cups",
+      "Offer the cup at mealtimes when baby is hungry but not frustrated",
+      "Let baby play with an empty cup to get familiar with it first"
+    ],
+    citationIds: ["fewtrell2017"]
+  },
+  {
+    id: "feeding-4",
+    category: "Feeding",
+    milestoneIds: ["feed-4"],
+    title: "My toddler won't give up the bottle",
+    summary: "Many toddlers develop a strong attachment to their bottle, especially at bedtime.",
+    solutions: [
+      "Gradually dilute bedtime bottle milk with water over 1-2 weeks",
+      "Replace bottle with a special 'big kid' cup they helped choose",
+      "Offer extra comfort and cuddles during the transition period"
+    ],
+    citationIds: ["daniels2015"]
+  },
+  {
+    id: "feeding-5",
+    category: "Feeding",
+    milestoneIds: ["feed-5"],
+    title: "My toddler makes a huge mess when eating",
+    summary: "Messy eating is a normal part of developing self-feeding skills and exploring food textures.",
+    solutions: [
+      "Use a large bib or smock and place a mat under the high chair",
+      "Offer small portions to reduce waste and mess",
+      "Let them practice with thicker, stickier foods that stay on utensils better"
+    ],
+    citationIds: ["bergmeier2014"]
+  },
+  {
     id: "sleep-1",
     category: "Sleep",
+    milestoneIds: ["sleep-1"],
     title: "My baby won't sleep through the night",
     summary: "Night waking is normal for infants, but consistent routines can help improve sleep duration and quality.",
     solutions: [
@@ -155,6 +198,7 @@ export const concerns: MilestoneConcern[] = [
   {
     id: "sleep-2",
     category: "Sleep",
+    milestoneIds: ["sleep-1"],
     title: "Sleep regression at 4 months",
     summary: "Many babies experience sleep disruption around 4 months as their sleep patterns mature. This is temporary.",
     solutions: [
@@ -165,8 +209,61 @@ export const concerns: MilestoneConcern[] = [
     citationIds: ["sadeh2010", "mindell2015"]
   },
   {
+    id: "sleep-3",
+    category: "Sleep",
+    milestoneIds: ["sleep-2"],
+    title: "My baby fights the third nap",
+    summary: "Around 7-9 months, babies often resist the late afternoon nap as they transition to two naps.",
+    solutions: [
+      "Try an earlier bedtime instead of forcing the third nap",
+      "Watch for sleepy cues rather than the clock",
+      "Keep the transition gradual over 1-2 weeks"
+    ],
+    citationIds: ["mindell2015"]
+  },
+  {
+    id: "sleep-4",
+    category: "Sleep",
+    milestoneIds: ["sleep-3"],
+    title: "Transitioning to one nap is hard",
+    summary: "The two-to-one nap transition can be bumpy, with some days needing two naps and others just one.",
+    solutions: [
+      "Allow flexibility - some days may still need two naps during the transition",
+      "Move the single nap to midday, around 12-1pm",
+      "Use an early bedtime on days when they only had one short nap"
+    ],
+    citationIds: ["mindell2015", "sadeh2010"]
+  },
+  {
+    id: "sleep-5",
+    category: "Sleep",
+    milestoneIds: ["sleep-4"],
+    title: "My toddler keeps getting out of bed",
+    summary: "Moving to a toddler bed often brings boundary testing and multiple curtain calls.",
+    solutions: [
+      "Use a consistent, boring response - walk them back to bed with minimal interaction",
+      "Consider a toddler clock that shows when it's okay to get up",
+      "Ensure the room is safe and boring so there's nothing exciting to explore"
+    ],
+    citationIds: ["gradisar2016"]
+  },
+  {
+    id: "sleep-6",
+    category: "Sleep",
+    milestoneIds: ["sleep-5"],
+    title: "My toddler is dropping their last nap",
+    summary: "Between 2.5-4 years, most children transition from napping to quiet time.",
+    solutions: [
+      "Replace naptime with quiet time in their room with books or calm activities",
+      "Move bedtime 30-60 minutes earlier to compensate for lost sleep",
+      "Expect some cranky late afternoons during the transition"
+    ],
+    citationIds: ["mindell2015"]
+  },
+  {
     id: "motor-1",
     category: "Motor",
+    milestoneIds: ["motor-1"],
     title: "My baby hates tummy time",
     summary: "Many babies initially resist tummy time, but it's essential for developing head control, core strength, and preventing flat spots.",
     solutions: [
@@ -179,6 +276,7 @@ export const concerns: MilestoneConcern[] = [
   {
     id: "motor-2",
     category: "Motor",
+    milestoneIds: ["motor-1", "motor-2"],
     title: "Is my baby developing motor skills on schedule?",
     summary: "There's a wide range of normal for when babies reach motor milestones like rolling, sitting, and walking.",
     solutions: [
@@ -189,8 +287,48 @@ export const concerns: MilestoneConcern[] = [
     citationIds: ["libertus2013", "hewitt2017"]
   },
   {
+    id: "motor-3",
+    category: "Motor",
+    milestoneIds: ["motor-3"],
+    title: "My baby isn't walking yet",
+    summary: "Walking typically begins between 9-18 months. Late walkers often become confident walkers quickly once they start.",
+    solutions: [
+      "Provide safe furniture to cruise along and practice pulling up",
+      "Avoid walkers which can delay walking and pose safety risks",
+      "Let them go barefoot indoors to develop balance and foot strength"
+    ],
+    citationIds: ["libertus2013", "kuo2008"]
+  },
+  {
+    id: "motor-4",
+    category: "Motor",
+    milestoneIds: ["motor-4", "motor-5"],
+    title: "My toddler is so clumsy",
+    summary: "Toddlers are naturally unsteady as they develop coordination. Frequent falls are normal.",
+    solutions: [
+      "Create a safe environment for exploration with soft surfaces",
+      "Encourage active play to build coordination and strength",
+      "Avoid criticizing falls - they learn by trying again"
+    ],
+    citationIds: ["hewitt2017"]
+  },
+  {
+    id: "motor-5",
+    category: "Motor",
+    milestoneIds: ["motor-6"],
+    title: "My toddler can't pedal yet",
+    summary: "Pedaling requires complex coordination. Many children don't master it until age 3-4.",
+    solutions: [
+      "Start with a balance bike to develop steering and balance first",
+      "Practice on flat, safe surfaces with plenty of room",
+      "Be patient - this is a complex skill that takes time"
+    ],
+    citationIds: ["libertus2013"]
+  },
+  {
     id: "communication-1",
     category: "Communication",
+    milestoneIds: ["comm-1", "comm-2"],
     title: "My baby isn't talking yet",
     summary: "Language development varies widely. First words typically appear between 10-14 months, but the range is broad.",
     solutions: [
@@ -203,6 +341,7 @@ export const concerns: MilestoneConcern[] = [
   {
     id: "communication-2",
     category: "Communication",
+    milestoneIds: ["comm-1", "comm-2", "comm-3"],
     title: "How can I boost my baby's language development?",
     summary: "Early language exposure has lasting effects on vocabulary and cognitive development.",
     solutions: [
@@ -211,6 +350,32 @@ export const concerns: MilestoneConcern[] = [
       "Limit screen time and prioritize face-to-face interactions for language learning"
     ],
     citationIds: ["zauche2016", "tamislemonda2001"]
+  },
+  {
+    id: "communication-3",
+    category: "Communication",
+    milestoneIds: ["comm-3", "comm-4"],
+    title: "I can't understand what my toddler is saying",
+    summary: "It's normal for toddlers' speech to be unclear to others. Pronunciation improves gradually.",
+    solutions: [
+      "Model the correct pronunciation without criticizing their attempt",
+      "By age 2, familiar adults should understand about 50% of speech",
+      "By age 3, strangers should understand about 75% of speech"
+    ],
+    citationIds: ["weisleder2013"]
+  },
+  {
+    id: "communication-4",
+    category: "Communication",
+    milestoneIds: ["comm-5"],
+    title: "My toddler asks 'why' constantly",
+    summary: "The 'why' phase is exhausting but shows healthy cognitive development and curiosity.",
+    solutions: [
+      "Try to answer simply and honestly when possible",
+      "It's okay to say 'I don't know, let's find out together'",
+      "Sometimes 'why' just means 'keep talking to me' - they want connection"
+    ],
+    citationIds: ["tamislemonda2001"]
   }
 ];
 
@@ -219,6 +384,10 @@ export function getConcernsByCategory(category: string): MilestoneConcern[] {
     return concerns;
   }
   return concerns.filter(c => c.category === category);
+}
+
+export function getConcernsByMilestoneId(milestoneId: string): MilestoneConcern[] {
+  return concerns.filter(c => c.milestoneIds.includes(milestoneId));
 }
 
 export function getCitationsByIds(ids: string[]): Citation[] {

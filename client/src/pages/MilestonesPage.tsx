@@ -6,10 +6,7 @@ import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { differenceInMonths, parseISO } from "date-fns";
 import { OtterMascot } from "@/components/OtterMascot";
-import { LayoutGrid, Droplets, Moon, Activity, MessageCircle, HelpCircle, ExternalLink, ChevronDown } from "lucide-react";
-import { getConcernsByCategory, citations } from "@/lib/milestone-concerns";
-import { Card } from "@/components/ui/card";
-import { motion, AnimatePresence } from "framer-motion";
+import { LayoutGrid, Droplets, Moon, Activity, MessageCircle } from "lucide-react";
 
 const CATEGORIES = [
   { name: "All", icon: LayoutGrid },
@@ -114,21 +111,6 @@ export default function MilestonesPage() {
           ))}
         </div>
 
-        {/* Common Concerns Section */}
-        {activeCategory !== "All" && (
-          <section className="mt-8">
-            <div className="flex items-center gap-2 mb-4">
-              <HelpCircle className="h-5 w-5 text-muted-foreground" />
-              <h2 className="text-lg font-bold text-foreground">Common Concerns</h2>
-            </div>
-            <div className="space-y-3">
-              {getConcernsByCategory(activeCategory).map((concern) => (
-                <ConcernCard key={concern.id} concern={concern} />
-              ))}
-            </div>
-          </section>
-        )}
-
         <div className="p-8 text-center text-muted-foreground/60 text-sm">
           <p>That's all for this category!</p>
         </div>
@@ -136,92 +118,5 @@ export default function MilestonesPage() {
 
       <Navigation />
     </div>
-  );
-}
-
-function ConcernCard({ concern }: { concern: ReturnType<typeof getConcernsByCategory>[0] }) {
-  const [expanded, setExpanded] = useState(false);
-  
-  const relevantCitations = concern.citationIds.map(id => citations[id]).filter(Boolean);
-  
-  return (
-    <Card 
-      className={cn(
-        "overflow-hidden transition-all",
-        expanded ? "bg-card" : "bg-card/50"
-      )}
-      data-testid={`card-concern-${concern.id}`}
-    >
-      <div 
-        onClick={() => setExpanded(!expanded)}
-        className="p-4 cursor-pointer select-none"
-      >
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="font-semibold text-foreground">{concern.title}</h3>
-          <motion.div
-            animate={{ rotate: expanded ? 180 : 0 }}
-            transition={{ duration: 0.2 }}
-            className="flex-shrink-0"
-          >
-            <ChevronDown className="h-5 w-5 text-muted-foreground" />
-          </motion.div>
-        </div>
-        {!expanded && (
-          <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{concern.summary}</p>
-        )}
-      </div>
-      
-      <AnimatePresence>
-        {expanded && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            <div className="px-4 pb-4 space-y-4">
-              <p className="text-sm text-muted-foreground">{concern.summary}</p>
-              
-              <div className="bg-secondary/30 rounded-xl p-4">
-                <h4 className="font-medium text-sm text-foreground mb-3">Evidence-Based Solutions</h4>
-                <ul className="space-y-2">
-                  {concern.solutions.map((solution, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-sm text-foreground/80">
-                      <span className="flex-shrink-0 w-5 h-5 rounded-full bg-primary/10 text-primary text-xs flex items-center justify-center font-medium">
-                        {idx + 1}
-                      </span>
-                      <span>{solution}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              
-              <div className="border-t pt-3">
-                <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">Sources</h4>
-                <ul className="space-y-1.5">
-                  {relevantCitations.map((citation, idx) => (
-                    <li key={citation.id} className="text-xs text-muted-foreground">
-                      <a 
-                        href={citation.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-primary transition-colors inline-flex items-start gap-1"
-                        data-testid={`link-citation-${citation.id}`}
-                      >
-                        <span className="font-medium">[{idx + 1}]</span>
-                        <span>
-                          {citation.authors} ({citation.year}). {citation.title}. <em>{citation.source}</em>
-                        </span>
-                        <ExternalLink className="h-3 w-3 flex-shrink-0 mt-0.5" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </Card>
   );
 }

@@ -1,9 +1,10 @@
 import { Milestone } from "@shared/schema";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, CheckCircle2 } from "lucide-react";
+import { ChevronDown, CheckCircle2, HelpCircle, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MilestoneWithIcon } from "@/lib/milestones";
+import { getConcernsByMilestoneId, citations } from "@/lib/milestone-concerns";
 
 const CategoryColors = {
   Feeding: "text-orange-500 bg-orange-50",
@@ -22,6 +23,7 @@ export function MilestoneCard({ milestone, isRelevant, isPast = false }: Milesto
   const [expanded, setExpanded] = useState(false);
   const Icon = milestone.icon;
   const colorClass = CategoryColors[milestone.category as keyof typeof CategoryColors];
+  const relatedConcerns = getConcernsByMilestoneId(milestone.id);
 
   return (
     <motion.div
@@ -112,6 +114,61 @@ export function MilestoneCard({ milestone, isRelevant, isPast = false }: Milesto
                   ))}
                 </ul>
               </div>
+
+              {relatedConcerns.length > 0 && (
+                <div className="border-t pt-5 space-y-4">
+                  <h4 className="font-semibold text-foreground text-sm uppercase tracking-wide flex items-center gap-2">
+                    <HelpCircle className="h-4 w-4" />
+                    Common Concerns
+                  </h4>
+                  {relatedConcerns.map((concern) => {
+                    const relevantCitations = concern.citationIds.map(id => citations[id]).filter(Boolean);
+                    return (
+                      <div key={concern.id} className="bg-muted/30 rounded-xl p-4 space-y-3">
+                        <h5 className="font-medium text-foreground">{concern.title}</h5>
+                        <p className="text-sm text-muted-foreground">{concern.summary}</p>
+                        <div className="space-y-2">
+                          <p className="text-xs font-medium text-foreground/70">Evidence-Based Solutions:</p>
+                          <ul className="space-y-1.5">
+                            {concern.solutions.map((solution, idx) => (
+                              <li key={idx} className="flex items-start gap-2 text-sm text-foreground/80">
+                                <span className="flex-shrink-0 w-4 h-4 rounded-full bg-primary/10 text-primary text-xs flex items-center justify-center font-medium mt-0.5">
+                                  {idx + 1}
+                                </span>
+                                <span>{solution}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        {relevantCitations.length > 0 && (
+                          <div className="pt-2 border-t border-border/30">
+                            <p className="text-xs text-muted-foreground mb-1">Sources:</p>
+                            <ul className="space-y-1">
+                              {relevantCitations.map((citation, idx) => (
+                                <li key={citation.id} className="text-xs text-muted-foreground">
+                                  <a 
+                                    href={citation.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hover:text-primary transition-colors inline-flex items-start gap-1"
+                                    data-testid={`link-citation-${citation.id}`}
+                                  >
+                                    <span className="font-medium">[{idx + 1}]</span>
+                                    <span className="line-clamp-1">
+                                      {citation.authors} ({citation.year}). <em>{citation.source}</em>
+                                    </span>
+                                    <ExternalLink className="h-3 w-3 flex-shrink-0 mt-0.5" />
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </motion.div>
         )}
