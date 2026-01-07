@@ -187,7 +187,9 @@ export default function Home() {
       <main className="px-6 space-y-8 relative z-10">
         <div className="bg-emerald-50/50 dark:bg-emerald-950/30 p-6 rounded-3xl border border-emerald-100 dark:border-emerald-900/50">
           <div className="flex gap-4">
-            <OtterMascot size="md" animation="peek" className="flex-shrink-0" />
+            <div className="flex-shrink-0 h-12 w-12 rounded-full bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center overflow-hidden">
+              <OtterMascot size="sm" animation="peek" />
+            </div>
             <div>
               <h4 className="font-bold text-emerald-900 dark:text-emerald-100 text-sm mb-1">Parent Note</h4>
               <p className="text-sm text-emerald-800/80 dark:text-emerald-200/80 leading-relaxed">
