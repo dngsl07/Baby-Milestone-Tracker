@@ -2,7 +2,7 @@ import { useStore } from "@/hooks/use-store";
 import { Navigation } from "@/components/Navigation";
 import { milestones } from "@/lib/milestones";
 import { MilestoneCard } from "@/components/MilestoneCard";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { differenceInMonths, parseISO } from "date-fns";
 import { OtterMascot } from "@/components/OtterMascot";
@@ -18,7 +18,14 @@ const CATEGORIES = [
 
 export default function MilestonesPage() {
   const { profile } = useStore();
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState(() => {
+    const saved = localStorage.getItem("milestonesCategory");
+    return saved || "All";
+  });
+
+  useEffect(() => {
+    localStorage.setItem("milestonesCategory", activeCategory);
+  }, [activeCategory]);
 
   const ageMonths = profile ? differenceInMonths(new Date(), parseISO(profile.birthDate)) : 0;
 
