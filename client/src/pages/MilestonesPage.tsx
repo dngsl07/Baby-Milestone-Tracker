@@ -48,17 +48,11 @@ export default function MilestonesPage() {
     return endAge < ageMonths;
   };
 
-  // Relevance sorting + Ascending age sorting
+  // Sort from oldest to youngest (descending by start age)
   const sortedMilestones = [...filteredMilestones].sort((a, b) => {
-    // 1. Relevance sorting (Priority)
-    const aRel = isRelevant(a.ageRange) ? 1 : 0;
-    const bRel = isRelevant(b.ageRange) ? 1 : 0;
-    if (bRel !== aRel) return bRel - aRel;
-
-    // 2. Ascending age sorting
     const aAge = parseInt(a.ageRange.split("-")[0]);
     const bAge = parseInt(b.ageRange.split("-")[0]);
-    return aAge - bAge;
+    return bAge - aAge;
   });
 
   return (
