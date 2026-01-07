@@ -115,18 +115,31 @@ export default function Home() {
   const milkInsight = getMilkInsight();
   const sleepInsight = getSleepInsight();
 
-  const getNextByCategory = (category: string) => {
-    return milestones
-      .filter(m => m.category === category)
-      .find(m => {
-        const rangeStart = parseInt(m.ageRange.split("-")[0]);
-        return rangeStart >= ageMonths;
-      }) || milestones.find(m => m.category === category);
+  const getMilestoneForAge = (category: string) => {
+    const categoryMilestones = milestones.filter(m => m.category === category);
+    
+    const currentMilestone = categoryMilestones.find(m => {
+      const parts = m.ageRange.split("-");
+      const rangeStart = parseInt(parts[0]);
+      const rangeEnd = parseInt(parts[1] || parts[0]);
+      return ageMonths >= rangeStart && ageMonths <= rangeEnd;
+    });
+    
+    if (currentMilestone) return currentMilestone;
+    
+    const upcomingMilestone = categoryMilestones.find(m => {
+      const rangeStart = parseInt(m.ageRange.split("-")[0]);
+      return rangeStart > ageMonths;
+    });
+    
+    if (upcomingMilestone) return upcomingMilestone;
+    
+    return categoryMilestones[categoryMilestones.length - 1];
   };
 
-  const sleepMilestone = getNextByCategory("Sleep");
-  const motorMilestone = getNextByCategory("Motor");
-  const commMilestone = getNextByCategory("Communication");
+  const sleepMilestone = getMilestoneForAge("Sleep");
+  const motorMilestone = getMilestoneForAge("Motor");
+  const commMilestone = getMilestoneForAge("Communication");
 
   const TrendIcon = ({ trend }: { trend: "up" | "down" | "neutral" }) => {
     if (trend === "up") return <TrendingUp className="h-3 w-3" />;
