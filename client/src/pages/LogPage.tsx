@@ -155,7 +155,9 @@ export default function LogPage() {
 
       <header className="px-6 py-8 relative z-10">
         <div className="flex items-center gap-3">
-          <OtterMascot size="md" animation="float" />
+          <div className="h-12 w-12 rounded-full bg-secondary/50 flex items-center justify-center">
+            <OtterMascot size="sm" animation="float" />
+          </div>
           <div>
             <h1 className="text-3xl font-display font-bold text-foreground">Daily Log</h1>
             <p className="text-muted-foreground mt-1">Track {profile?.name}'s feeding and sleep</p>
